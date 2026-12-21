@@ -135,15 +135,16 @@
   .touch-ui{position:absolute;inset:0;pointer-events:none;display:none;z-index:15}
   .touch-ui.on{display:block}
   .tbtn{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));
-    width:96px;height:96px;border-radius:50%;
+    right:max(18px,env(safe-area-inset-right));
+    width:70px;height:70px;border-radius:50%;
     border:2px solid rgba(140,190,255,.45);
     background:radial-gradient(circle at 35% 30%,rgba(50,90,190,.55),rgba(8,12,40,.62));
-    color:#dcecff;font-family:'Arial Black',sans-serif;font-size:11px;letter-spacing:.12em;
+    color:#dcecff;font-family:'Arial Black',sans-serif;font-size:9px;letter-spacing:.08em;
     pointer-events:auto;backdrop-filter:blur(4px);
     box-shadow:0 0 26px rgba(60,120,255,.25);touch-action:none;user-select:none}
   .tbtn:active{transform:scale(.94);background:radial-gradient(circle at 35% 30%,rgba(80,140,255,.75),rgba(20,40,120,.8))}
-  .tbtn.beam{left:max(18px,env(safe-area-inset-left));border-color:rgba(255,150,110,.5);color:#ffe3cf}
-  #btnBoost{right:max(18px,env(safe-area-inset-right))}
+  .tbtn.beam{border-color:rgba(255,150,110,.5);color:#ffe3cf}
+  #btnBoost{bottom:calc(max(20px,env(safe-area-inset-bottom)) + 78px)}
 
   @media (max-height:700px){
     .sheet{gap:9px}
