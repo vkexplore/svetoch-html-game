@@ -989,7 +989,7 @@
      Награды за бой с боссом (+35, +150, +2000) в зачёт не входят.
      ============================================================ */
   const BOSS_SCORE = 10000;
-  const BOSS_CORE_HP = 8;
+  const BOSS_CORE_HP = 12;
   const BOSS_CORE_NORM = [
     { nx: -0.165, ny: -0.250 },
     { nx: -0.300, ny: 0.010 },
@@ -1162,7 +1162,7 @@
     boss.fireT = [1.55, 1.25, 1.0][stage] * rnd(0.94, 1.06);
   }
 
-  function hitBossWithBeam(forcedTarget) {
+  function hitBossWithBeam(forcedTarget, damage = 1) {
     if (boss.phase !== 'fight') return;
     if (player.x > boss.x + boss.w / 2) return;
     let target = null, best = 1e9;
@@ -1178,8 +1178,8 @@
       }
     }
     if (target) {
-      target.hp -= 1; target.flash = 1; boss.hitFlash = 1;
-      boss.hp = Math.max(0, boss.hp - 1);
+      target.hp -= damage; target.flash = 1; boss.hitFlash = 1;
+      boss.hp = Math.max(0, boss.hp - damage);
       game.score += 35;
       const px = target.x - target.r * 0.3, py = target.y + (player.y - target.y) * 0.4;
       burst(px, py, 16, '#fff1c2', 300, 0.45, 3.2);
@@ -1216,7 +1216,7 @@
     if (boss.phase !== 'fight' || boss.ramT > 0) return;
     boss.ramT = 0.22;
     game.shake = Math.max(game.shake, 12);
-    // Чёрная энергия тарана бьёт сразу по двум ближайшим узлам.
+    // Чёрная энергия тарана дважды бьёт по ближайшему узлу, но урон вдвое ниже луча.
     for (let n = 0; n < 2 && boss.phase === 'fight'; n++) {
       let target = null, best = 1e9;
       for (const c of boss.cores) {
@@ -1225,7 +1225,7 @@
         if (d < best) { best = d; target = c; }
       }
       if (!target) break;
-      hitBossWithBeam(target);
+      hitBossWithBeam(target, 0.5);
     }
   }
 
