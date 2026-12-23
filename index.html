@@ -251,7 +251,7 @@
           <div><kbd>P</kbd> / <kbd>Esc</kbd> или кнопка <b>Пауза</b> — пауза</div>
           <div><kbd>M</kbd> звук</div>
         </div>
-        <div class="goal">Собирай <span class="star">★</span> звёздную энергию, сжигай боевые дроны плазменным лучом и уклоняйся от ракет. Каждые 10 звёзд — плюс жизнь. Звёзды заряжают шкалу «Битва насмерть»: 10 звёзд — полная шкала. На «Битве насмерть» светоч неуязвим и сбивает врагов тараном.<br><span class="goal-boss">Каждые <b>10 000 набранных очков</b> из тьмы выходит <b>ПЛАНЕТОЙД БЕССМЕРТНОГО</b> — бей лучом в его золотые узлы или тарань их на «Битве насмерть»! Очки за удары, узлы и победу над ним в зачёт не идут.</span></div>
+        <div class="goal">Собирай <span class="star">★</span> звёздную энергию, сжигай боевые дроны плазменным лучом и уклоняйся от ракет. Среди врагов изредка попадаются огромные крейсеры — каждый размером с три светоча; они маневрируют, стреляют веером из пяти пуль, прикрыты энергетическим щитом, который снимается одним выстрелом, а их броня выдерживает несколько попаданий луча. Каждые 10 звёзд — плюс жизнь. Звёзды заряжают шкалу «Битва насмерть»: 15 звёзд — полная шкала. На «Битве насмерть» светоч неуязвим и сбивает врагов тараном.<br><span class="goal-boss">Каждые <b>10 000 набранных очков</b> из тьмы выходит <b>ПЛАНЕТОЙД БЕССМЕРТНОГО</b> — бей лучом в его золотые узлы или тарань их на «Битве насмерть»! Он выпускает фиолетовые самонаводящиеся снаряды — сбивай их лучом или уклоняйся. Очки за удары, узлы и победу над ним в зачёт не идут.</span></div>
       </div>
       <button class="btn" id="btnStart">Начать полёт</button>
       <div class="best" id="menuBest">Рекорд: 0</div>
@@ -406,6 +406,7 @@
   const sfxBeam = () => { beep(1250, 0.18, 'sawtooth', 0.045, 300); };
   const sfxShoot = () => { beep(430, 0.1, 'square', 0.03, 220); };
   const sfxPing = () => { beep(1650, 0.06, 'triangle', 0.05, 1200); };
+  const sfxShieldBreak = () => { beep(1120, 0.24, 'triangle', 0.08, 320); noiseBurst(0.22, 0.08, 2600); };
   const sfxGameOver = () => { beep(440, 0.4, 'sine', 0.12, 220); beep(330, 0.55, 'sine', 0.1, 110, 0.32); };
 
   function toggleMute() {
@@ -1154,6 +1155,22 @@
       const sp = speed * (0.94 + Math.random() * 0.12);
       bullets.push({ x: mx + Math.cos(a) * src.r, y: my + Math.sin(a) * src.r, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 6.5 * SC, life: 8, boss: true, stage: stage });
     }
+    // Самонаводящиеся снаряды: один с первых стадий, два — в ярости.
+    const seekerCount = stage === 2 ? 2 : 1;
+    const seekerSpeed = [172, 190, 208][stage] * (0.92 + 0.10 * SC);
+    const seekerTurn = [1.55, 1.8, 2.05][stage];
+    const seekerOffsets = seekerCount === 2 ? [-0.9, 0.9] : [boss.shots % 2 ? -0.9 : 0.9];
+    for (const off of seekerOffsets) {
+      const a = aim + off;
+      bullets.push({
+        x: mx + Math.cos(a) * src.r * 0.4, y: my + Math.sin(a) * src.r * 0.4,
+        vx: Math.cos(a) * seekerSpeed, vy: Math.sin(a) * seekerSpeed,
+        r: 7.5 * SC, life: 6.2, boss: true, homing: true, stage: stage,
+        speed: seekerSpeed, turnRate: seekerTurn, seed: Math.random() * TAU
+      });
+    }
+    burst(src.x, src.y, 8, '#e3a0ff', 200, 0.4, 2.6);
+    beep(640, 0.22, 'triangle', 0.045, 280);
     src.flash = Math.max(src.flash, 0.85);
     burst(src.x, src.y, 12, '#ffd98a', 240, 0.4, 3);
     waves.push({ x: src.x, y: src.y, r: src.r, max: src.r * 4.2, t: 0, life: 0.35, color: 'rgba(255,190,100,0.8)' });
@@ -2346,6 +2363,180 @@
       cg.addColorStop(1, 'rgba(255,60,40,0)');
       ctx.fillStyle = cg;
       ctx.beginPath(); ctx.arc(0, 0, e.r * 0.7, 0, TAU); ctx.fill();
+    } else if (e.type === 'cruiser') {
+      const R = e.r, t = game.time;
+      ctx.save();
+      ctx.rotate(e.rot || 0);
+
+      // багровое сияние вокруг корпуса
+      const aura = ctx.createRadialGradient(0, 0, R * 0.35, 0, 0, R * 1.2);
+      aura.addColorStop(0, 'rgba(255,92,60,0.18)');
+      aura.addColorStop(0.68, 'rgba(255,75,50,0.09)');
+      aura.addColorStop(1, 'rgba(255,60,40,0)');
+      ctx.fillStyle = aura;
+      ctx.beginPath(); ctx.arc(0, 0, R * 1.2, 0, TAU); ctx.fill();
+
+      // три дюзы
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = -1; i <= 1; i++) {
+        const ey = i * R * 0.27;
+        const len = R * (0.22 + 0.07 * Math.sin(t * 16 + i * 1.4));
+        const af = ctx.createLinearGradient(R * 0.68, 0, R * 0.98 + len, 0);
+        af.addColorStop(0, 'rgba(255,225,155,0.9)');
+        af.addColorStop(0.35, 'rgba(255,120,60,0.62)');
+        af.addColorStop(1, 'rgba(255,60,30,0)');
+        ctx.fillStyle = af;
+        ctx.beginPath();
+        ctx.moveTo(R * 0.68, ey - R * 0.055);
+        ctx.lineTo(R * 0.98 + len, ey);
+        ctx.lineTo(R * 0.68, ey + R * 0.055);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+
+      const hullPts = [
+        [-1.00, 0.00], [-0.64, -0.31], [-0.27, -0.43], [-0.16, -0.78],
+        [0.27, -0.95], [0.20, -0.54], [0.60, -0.69], [0.98, -0.42],
+        [0.80, -0.17], [0.80, 0.17], [0.98, 0.42], [0.60, 0.69],
+        [0.20, 0.54], [0.27, 0.95], [-0.16, 0.78], [-0.27, 0.43],
+        [-0.64, 0.31]
+      ];
+      const traceHull = () => {
+        ctx.beginPath();
+        ctx.moveTo(hullPts[0][0] * R, hullPts[0][1] * R);
+        for (let i = 1; i < hullPts.length; i++) ctx.lineTo(hullPts[i][0] * R, hullPts[i][1] * R);
+        ctx.closePath();
+      };
+
+      traceHull();
+      const hullGrad = ctx.createLinearGradient(0, -R, 0, R);
+      hullGrad.addColorStop(0, '#303b5b');
+      hullGrad.addColorStop(0.5, '#141c30');
+      hullGrad.addColorStop(1, '#080b15');
+      ctx.fillStyle = hullGrad;
+      ctx.fill();
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(255,112,82,0.55)';
+      ctx.lineWidth = Math.max(1.5, R * 0.024);
+      ctx.stroke();
+
+      ctx.save();
+      ctx.scale(0.84, 0.84);
+      traceHull();
+      ctx.strokeStyle = 'rgba(124,158,225,0.2)';
+      ctx.lineWidth = Math.max(1, R * 0.018);
+      ctx.stroke();
+      ctx.restore();
+
+      // центральная бронепалуба
+      const spine = ctx.createLinearGradient(-R, 0, R, 0);
+      spine.addColorStop(0, 'rgba(255,180,120,0.2)');
+      spine.addColorStop(0.42, 'rgba(96,122,178,0.18)');
+      spine.addColorStop(1, 'rgba(20,30,56,0.1)');
+      ctx.fillStyle = spine;
+      ctx.beginPath();
+      ctx.moveTo(-R * 0.88, 0);
+      ctx.lineTo(-R * 0.46, -R * 0.17);
+      ctx.lineTo(R * 0.70, -R * 0.15);
+      ctx.lineTo(R * 0.78, 0);
+      ctx.lineTo(R * 0.70, R * 0.15);
+      ctx.lineTo(-R * 0.46, R * 0.17);
+      ctx.closePath();
+      ctx.fill();
+
+      // бронешвы на крыльях
+      ctx.strokeStyle = 'rgba(154,183,240,0.2)';
+      ctx.lineWidth = Math.max(1, R * 0.018);
+      for (const s of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(R * 0.02, s * R * 0.49);
+        ctx.lineTo(R * 0.33, s * R * 0.58);
+        ctx.lineTo(R * 0.61, s * R * 0.72);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-R * 0.25, s * R * 0.43);
+        ctx.lineTo(-R * 0.12, s * R * 0.78);
+        ctx.stroke();
+      }
+
+      // орудийные башни по бортам
+      for (const s of [-1, 1]) {
+        const tx = R * 0.29, ty = s * R * 0.56;
+        ctx.fillStyle = '#0b1122';
+        ctx.strokeStyle = 'rgba(255,140,95,0.5)';
+        ctx.lineWidth = Math.max(1, R * 0.018);
+        ctx.beginPath(); ctx.arc(tx, ty, R * 0.145, 0, TAU); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#64769a';
+        ctx.lineWidth = R * 0.06;
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(tx - R * 0.02, ty); ctx.lineTo(tx - R * 0.42, ty); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,190,110,0.9)';
+        ctx.beginPath(); ctx.arc(tx, ty, R * 0.055, 0, TAU); ctx.fill();
+      }
+
+      // реактор в центре
+      const coreX = -R * 0.08;
+      const coreGrad = ctx.createRadialGradient(coreX, 0, 1, coreX, 0, R * 0.33);
+      coreGrad.addColorStop(0, '#fff6d8');
+      coreGrad.addColorStop(0.25, '#ffc26b');
+      coreGrad.addColorStop(0.55, '#ff5a3d');
+      coreGrad.addColorStop(1, 'rgba(255,60,40,0)');
+      ctx.fillStyle = coreGrad;
+      ctx.beginPath(); ctx.arc(coreX, 0, R * 0.33, 0, TAU); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,215,150,0.55)';
+      ctx.lineWidth = Math.max(1, R * 0.024);
+      ctx.beginPath(); ctx.arc(coreX, 0, R * 0.2, t * 1.6, t * 1.6 + Math.PI * 1.15); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,180,100,0.75)';
+      for (let i = 0; i < 3; i++) {
+        ctx.beginPath(); ctx.arc(R * (0.42 + i * 0.12), 0, R * 0.018, 0, TAU); ctx.fill();
+      }
+
+      if (e.shield) {
+        const pulse = 0.5 + 0.5 * Math.sin(t * 3.2 + e.phase);
+        const shell = ctx.createRadialGradient(0, 0, R * 0.74, 0, 0, R * 1.13);
+        shell.addColorStop(0, 'rgba(80,190,255,0)');
+        shell.addColorStop(0.72, 'rgba(80,190,255,0.05)');
+        shell.addColorStop(0.92, 'rgba(120,228,255,' + (0.24 + 0.08 * pulse).toFixed(3) + ')');
+        shell.addColorStop(1, 'rgba(150,240,255,0)');
+        ctx.fillStyle = shell;
+        ctx.beginPath(); ctx.arc(0, 0, R * 1.13, 0, TAU); ctx.fill();
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.strokeStyle = 'rgba(150,236,255,' + (0.62 + 0.16 * pulse).toFixed(3) + ')';
+        ctx.lineWidth = Math.max(1.5, R * 0.024);
+        ctx.beginPath(); ctx.arc(0, 0, R * 1.08, 0, TAU); ctx.stroke();
+        ctx.strokeStyle = 'rgba(230,252,255,0.7)';
+        ctx.lineWidth = Math.max(1, R * 0.018);
+        const sa = t * 0.9;
+        ctx.beginPath(); ctx.arc(0, 0, R * 1.08, sa, sa + 0.62); ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, R * 1.08, sa + Math.PI, sa + Math.PI + 0.62); ctx.stroke();
+
+        ctx.save();
+        ctx.beginPath(); ctx.arc(0, 0, R * 1.04, 0, TAU); ctx.clip();
+        ctx.strokeStyle = 'rgba(130,225,255,0.12)';
+        ctx.lineWidth = 1;
+        const sgStep = R * 0.3;
+        for (let sx = -R * 1.5; sx <= R * 1.5; sx += sgStep) {
+          ctx.beginPath(); ctx.moveTo(sx, -R * 1.2); ctx.lineTo(sx + sgStep * 0.6, R * 1.2); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(sx, R * 1.2); ctx.lineTo(sx + sgStep * 0.6, -R * 1.2); ctx.stroke();
+        }
+        ctx.restore();
+        ctx.restore();
+      }
+
+      if (e.hitFlash > 0) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = clamp(e.hitFlash * 4, 0, 0.7);
+        ctx.fillStyle = '#ffe4b3';
+        traceHull();
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
     } else {
       ctx.rotate(e.ang || Math.PI);
       ctx.globalCompositeOperation = 'lighter';
@@ -2374,7 +2565,19 @@
       ctx.beginPath(); ctx.arc(e.r * 0.45, 0, 2.6, 0, TAU); ctx.fill();
     }
 
-    if (e.hitFlash > 0) {
+    if (e.type === 'cruiser' && e.maxHp > 0 && e.hp < e.maxHp) {
+      const bw = e.r * 1.05, bh = Math.max(5, e.r * 0.055);
+      const bx = -bw / 2, by = -e.r * 1.05;
+      ctx.fillStyle = 'rgba(6,10,24,0.82)';
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.fillStyle = '#ff9a45';
+      ctx.fillRect(bx, by, bw * clamp(e.hp / e.maxHp, 0, 1), bh);
+      ctx.strokeStyle = 'rgba(255,196,128,0.55)';
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(bx, by, bw, bh);
+    }
+
+    if (e.hitFlash > 0 && e.type !== 'cruiser') {
       ctx.globalAlpha = clamp(e.hitFlash * 4, 0, 0.7);
       ctx.fillStyle = '#fff';
       ctx.beginPath(); ctx.arc(0, 0, e.r * 1.1, 0, TAU); ctx.fill();
@@ -2386,6 +2589,40 @@
   function drawBullet(b) {
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
+    if (b.homing) {
+      const spd = Math.hypot(b.vx, b.vy) || 1;
+      const ux = b.vx / spd, uy = b.vy / spd, rr = b.r;
+      const tx = b.x - ux * rr * 8, ty = b.y - uy * rr * 8;
+      const tg = ctx.createLinearGradient(b.x, b.y, tx, ty);
+      tg.addColorStop(0, 'rgba(255,210,255,0.92)');
+      tg.addColorStop(0.35, 'rgba(196,104,255,0.55)');
+      tg.addColorStop(1, 'rgba(96,48,220,0)');
+      ctx.strokeStyle = tg; ctx.lineCap = 'round'; ctx.lineWidth = rr * 1.15;
+      ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(tx, ty); ctx.stroke();
+
+      const hg = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, rr * 3.4);
+      hg.addColorStop(0, 'rgba(255,250,255,1)');
+      hg.addColorStop(0.22, 'rgba(240,154,255,0.95)');
+      hg.addColorStop(0.55, 'rgba(150,70,255,0.55)');
+      hg.addColorStop(1, 'rgba(80,30,190,0)');
+      ctx.fillStyle = hg;
+      ctx.beginPath(); ctx.arc(b.x, b.y, rr * 3.4, 0, TAU); ctx.fill();
+      ctx.fillStyle = 'rgba(255,248,255,0.97)';
+      ctx.beginPath(); ctx.arc(b.x, b.y, rr * 0.55, 0, TAU); ctx.fill();
+
+      // Вращающаяся рамка-прицел подчёркивает, что снаряд идёт за целью.
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      ctx.rotate(game.time * 4.5 + (b.seed || 0));
+      ctx.strokeStyle = 'rgba(255,196,255,0.78)';
+      ctx.lineWidth = Math.max(1, rr * 0.22);
+      const hs = rr * 1.85;
+      ctx.strokeRect(-hs, -hs, hs * 2, hs * 2);
+      ctx.restore();
+
+      ctx.restore();
+      return;
+    }
     if (b.boss) {
       const spd = Math.hypot(b.vx, b.vy) || 1;
       const ux = b.vx / spd, uy = b.vy / spd, rr = b.r;
@@ -2552,22 +2789,35 @@
     const t = game.elapsed;
     let type = 'drone';
     const r = Math.random();
-    if (t > 26 && r < 0.22) type = 'heavy';
+    const rareRoll = Math.random();
+    if (t > 20 && rareRoll < 0.10) type = 'cruiser';
+    else if (t > 26 && r < 0.22) type = 'heavy';
     else if (t > 11 && r < 0.5) type = 'missile';
 
     const y = rnd(H * 0.10, H * 0.72);
     const e = {
       type, x: W + 70, y, baseY: y, phase: rnd(0, TAU),
       r: 16 * SC, hp: 1, rot: 0, ang: undefined,
-      shootT: rnd(1.2, 2.8), hitFlash: 0
+      shootT: rnd(1.2, 2.8), hitFlash: 0, shield: false, shieldBlockShot: -1
     };
     if (type === 'heavy') { e.r = 24 * SC; e.hp = 3; }
+    else if (type === 'cruiser') {
+      e.r = 96 * SC; // три радиуса светоча: 3 × 32 × SC
+      e.hp = 24;
+      e.shield = true;
+      const topY = e.r + 35, bottomY = Math.max(topY, H - e.r - 65);
+      e.waveRate = rnd(1.55, 2.0);
+      e.waveAmp = Math.max(10, Math.min(e.r * 0.95, (bottomY - topY) / 2 - 4));
+      e.baseY = e.y = rnd(topY + e.waveAmp, Math.max(topY + e.waveAmp, bottomY - e.waveAmp));
+      e.phase = -game.time * e.waveRate + (Math.random() < 0.5 ? 0 : Math.PI);
+    }
     if (type === 'missile') { e.r = 12 * SC; e.ang = Math.PI; }
+    e.maxHp = e.hp;
     enemies.push(e);
   }
 
-  function shootAt(e) {
-    const ang = Math.atan2(player.y - e.y, player.x - e.x);
+  function shootAt(e, angleOffset = 0, silent = false) {
+    const ang = Math.atan2(player.y - e.y, player.x - e.x) + angleOffset;
     bullets.push({
       x: e.x + Math.cos(ang) * e.r,
       y: e.y + Math.sin(ang) * e.r,
@@ -2575,18 +2825,24 @@
       vy: Math.sin(ang) * 320,
       r: 6 * SC, life: 5
     });
-    sfxShoot();
+    if (!silent) sfxShoot();
   }
 
   function killEnemy(i, byBeam) {
     const e = enemies[i];
     if (!e) return;
     enemies.splice(i, 1);
-    if (byBeam) { game.score += 30; game.earnedScore += 30; }
-    burst(e.x, e.y, 18, '#ffb347', 300, 0.7, 3.6);
-    burst(e.x, e.y, 8, '#ff5a3d', 180, 0.5, 2.4);
-    waves.push({ x: e.x, y: e.y, r: 8, max: e.r * 4, t: 0, life: 0.4, color: 'rgba(255,180,90,0.8)' });
-    game.shake = Math.max(game.shake, 7);
+    const big = e.type === 'cruiser';
+    if (byBeam) {
+      const reward = big ? 120 : 30;
+      game.score += reward;
+      game.earnedScore += reward;
+    }
+    burst(e.x, e.y, big ? 46 : 18, '#ffb347', 300, 0.7, 3.6);
+    burst(e.x, e.y, big ? 24 : 8, '#ff5a3d', 180, 0.5, 2.4);
+    if (big) burst(e.x, e.y, 14, '#fff1c2', 360, 0.5, 3);
+    waves.push({ x: e.x, y: e.y, r: 8, max: e.r * (big ? 3.4 : 4), t: 0, life: 0.4, color: 'rgba(255,180,90,0.8)' });
+    game.shake = Math.max(game.shake, big ? 16 : 7);
     sfxExplode();
   }
 
@@ -2613,7 +2869,7 @@
     game.rescued++;
     game.combo = Math.min(9, game.combo + 1);
     game.comboTimer = 3.4;
-    game.boostEnergy = Math.min(1, Math.round((game.boostEnergy + 0.1) * 1000) / 1000); // 10 звёзд — полная шкала «Битвы насмерть»
+    game.boostEnergy = Math.min(1, Math.round((game.boostEnergy + 1 / 15) * 1000) / 1000); // 15 звёзд — полная шкала «Битвы насмерть»
     burst(c.x, c.y, 16, '#ffd76a', 240, 0.6, 3.2);
     waves.push({ x: c.x, y: c.y, r: 10, max: 60, t: 0, life: 0.55, color: 'rgba(255,220,120,0.9)' });
     floaters.push({ x: c.x, y: c.y - 16, text: '+' + gain, color: '#ffe27a', life: 1.1, max: 1.1, size: 22 });
@@ -2643,6 +2899,19 @@
       const e = enemies[i];
       if (e.x < player.x - 10 || e.x > W + 60) continue;
       if (Math.abs(e.y - oy) > halfW + e.r) continue;
+      if (e.shield) {
+        // Щит гасит весь выстрел, но ломается от первого же попадания.
+        e.shield = false;
+        e.shieldBlockShot = player.beamShot;
+        e.hitFlash = 0;
+        burst(e.x, e.y, 26, '#8fe8ff', 300, 0.65, 3.4);
+        burst(e.x, e.y, 10, '#ffffff', 230, 0.45, 2.2);
+        waves.push({ x: e.x, y: e.y, r: e.r * 0.9, max: e.r * 1.6, t: 0, life: 0.42, color: 'rgba(135,230,255,0.9)' });
+        game.shake = Math.max(game.shake, 5);
+        sfxShieldBreak();
+        continue;
+      }
+      if (e.shieldBlockShot === player.beamShot) continue;
       e.hp -= 1;
       e.hitFlash = 0.16;
       burst(e.x, e.y, 6, '#ffb347', 180, 0.3, 2.5);
@@ -2775,20 +3044,34 @@
         }
       } else {
         e.x -= speed * dt;
-        e.y = e.baseY + Math.sin(game.time * 1.7 + e.phase) * 26;
-        e.rot = Math.sin(game.time * 2.4 + e.phase) * 0.18;
+        if (e.type === 'cruiser') {
+          const wave = game.time * e.waveRate + e.phase;
+          e.y = e.baseY + Math.sin(wave) * e.waveAmp;
+          e.rot = -Math.cos(wave) * 0.12;
+        } else {
+          e.y = e.baseY + Math.sin(game.time * 1.7 + e.phase) * 26;
+          e.rot = Math.sin(game.time * 2.4 + e.phase) * 0.18;
+        }
         e.shootT -= dt;
         if (e.shootT <= 0) {
           if (e.x < W - 30 && e.x > player.x + 80) {
-            e.shootT = e.type === 'heavy' ? rnd(1.3, 2.2) : rnd(2.0, 3.4);
-            shootAt(e);
+            if (e.type === 'cruiser') {
+              e.shootT = rnd(1.45, 2.0);
+              game.shake = Math.max(game.shake, 2.5);
+              for (const off of [-0.34, -0.17, 0, 0.17, 0.34]) shootAt(e, off, true);
+              sfxShoot();
+            } else {
+              e.shootT = e.type === 'heavy' ? rnd(1.3, 2.2) : rnd(2.0, 3.4);
+              shootAt(e);
+            }
           } else {
             e.shootT = 0.4;
           }
         }
       }
 
-      if (e.x < -90 || e.y < -120 || e.y > H + 140) { enemies.splice(i, 1); continue; }
+      const exitLeft = e.type === 'cruiser' ? e.r + 24 : 90;
+      if (e.x < -exitLeft || e.y < -120 || e.y > H + 140) { enemies.splice(i, 1); continue; }
 
       const rr = e.r + player.r;
       if (dist2(e.x, e.y, player.x, player.y) < rr * rr) {
@@ -2798,9 +3081,9 @@
           continue;
         }
         if (player.invuln <= 0) {
-          if (e.type === 'heavy') {
+          if (e.type === 'heavy' || e.type === 'cruiser') {
             damage(1);
-            e.x += 100;
+            e.x += e.type === 'cruiser' ? e.r + player.r + 18 : 100;
             e.hitFlash = 0.2;
           } else {
             killEnemy(i, false);
@@ -2815,6 +3098,18 @@
   function updateBullets(dt) {
     for (let i = bullets.length - 1; i >= 0; i--) {
       const b = bullets[i];
+      if (b.homing) {
+        const sp = b.speed || Math.hypot(b.vx, b.vy) || 1;
+        const cur = Math.atan2(b.vy, b.vx);
+        let diff = Math.atan2(player.y - b.y, player.x - b.x) - cur;
+        while (diff > Math.PI) diff -= TAU;
+        while (diff < -Math.PI) diff += TAU;
+        const turn = (b.turnRate || 1.6) * dt;
+        const a = cur + clamp(diff, -turn, turn);
+        b.speed = sp;
+        b.vx = Math.cos(a) * sp;
+        b.vy = Math.sin(a) * sp;
+      }
       b.x += b.vx * dt;
       b.y += b.vy * dt;
       b.life -= dt;
