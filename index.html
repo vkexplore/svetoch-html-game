@@ -369,7 +369,8 @@
             <section class="rule-card">
               <h3>Звёзды и жизнь</h3>
               <p>Каждая звезда даёт <b>15 × текущее комбо</b> очков. Комбо растёт с каждой следующей собранной звездой до <b>×9</b>; если не собирать звёзды 3,4 секунды, оно сбрасывается. Урон тоже сбрасывает комбо. Каждая <b>10-я</b> звезда восстанавливает сердце, если здоровье не полное. После любого урона светоч <b>1,7 секунды</b> неуязвим.</p>
-              <p>Звёзды заполняют шкалу «Битва насмерть»: <b>15 звёзд — полная шкала</b> (примерно 6,7% за звезду). В начале полёта она уже полная.</p>
+              <p>Обычные звёзды заполняют шкалу «Битва насмерть»: <b>15 звёзд — полная шкала</b> (примерно 6,7% за звезду). В начале полёта она уже полная.</p>
+              <p><b>Золотая звезда</b> — редкая, крупнее и ярче обычной. Появляется примерно раз в <b>15–20 секунд</b> вместо обычной звезды (вне боя с боссом): даёт те же очки, комбо и прогресс лечения, а также <b>полностью заполняет шкалу «Битва насмерть»</b>.</p>
             </section>
             <section class="rule-card">
               <h3>Плазменный луч</h3>
@@ -378,7 +379,7 @@
             <section class="rule-card">
               <h3>Битва насмерть</h3>
               <p>Удерживайте <b>Shift</b> или <b>ПКМ</b> на игровом поле. Светоч становится <b>неуязвимым</b>, летит быстрее и тараном уничтожает обычных врагов, их снаряды и мины. Пока режим активен, шкала расходуется; когда она опустеет, режим отключится.</p>
-              <p>Против босса таран бьёт ближайший живой золотой узел. Полная шкала — 15 звёзд.</p>
+              <p>Против босса таран бьёт ближайший живой золотой узел. Полная шкала — 15 обычных звёзд; золотая звезда заполняет её целиком.</p>
             </section>
             <section class="rule-card wide">
               <h3>Противники</h3>
@@ -494,7 +495,7 @@
     health: 3, maxHealth: 3,
     combo: 1, comboTimer: 0,
     shake: 0, flash: 0, boostEnergy: 1,
-    spawnCollect: 0.7, spawnEnemy: 2.2,
+    spawnCollect: 0.7, spawnEnemy: 2.2, goldenT: 15,
     dyingT: 0, scroll: 0, meteorT: 1.6,
     earnedScore: 0, nextBossAt: 10000
   };
@@ -561,6 +562,7 @@
     } catch (e) {}
   }
   const sfxRescue = () => { beep(880, 0.12, 'sine', 0.09); beep(1320, 0.2, 'sine', 0.08, 1320, 0.09); };
+  const sfxGolden = () => { beep(660, 0.13, 'triangle', 0.08); beep(990, 0.16, 'triangle', 0.085, 990, 0.1); beep(1480, 0.34, 'sine', 0.09, 1760, 0.2); };
   const sfxHit = () => { beep(150, 0.3, 'sawtooth', 0.15, 55); noiseBurst(0.25, 0.13, 500); };
   const sfxExplode = () => { noiseBurst(0.38, 0.16, 1200); beep(95, 0.32, 'square', 0.09, 40); };
   const sfxBeam = () => { beep(1250, 0.18, 'sawtooth', 0.045, 300); };
@@ -2432,6 +2434,43 @@
     ctx.save();
     ctx.translate(c.x, c.y);
 
+    if (c.golden) {
+      ctx.globalCompositeOperation = 'lighter';
+      const halo = ctx.createRadialGradient(0, 0, 2, 0, 0, 64);
+      halo.addColorStop(0, 'rgba(255,252,225,0.95)');
+      halo.addColorStop(0.3, 'rgba(255,225,110,0.55)');
+      halo.addColorStop(0.65, 'rgba(255,175,30,0.20)');
+      halo.addColorStop(1, 'rgba(255,140,0,0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath(); ctx.arc(0, 0, 64, 0, TAU); ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+
+      ctx.save();
+      ctx.rotate(game.time * 0.8 + c.phase);
+      ctx.strokeStyle = 'rgba(255,238,150,' + (0.55 + 0.35 * pulse).toFixed(3) + ')';
+      ctx.lineWidth = 3;
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * TAU;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * 34, Math.sin(a) * 34);
+        ctx.lineTo(Math.cos(a) * (42 + pulse * 4), Math.sin(a) * (42 + pulse * 4));
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      ctx.strokeStyle = 'rgba(255,232,130,' + (0.5 + 0.4 * pulse).toFixed(3) + ')';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(0, 0, 27, 0, TAU); ctx.stroke();
+
+      ctx.save();
+      ctx.rotate(-game.time * 0.7 + c.phase);
+      drawStar(0, 0, 8, 24 + pulse * 2, 10, '#ffd23f', '#fff0a0');
+      ctx.restore();
+      drawStar(0, 0, 5, 16 + pulse * 1.5, 6.5, '#fffbe0', '#ff9b12');
+      ctx.restore();
+      return;
+    }
+
     ctx.globalCompositeOperation = 'lighter';
     const g = ctx.createRadialGradient(0, 0, 2, 0, 0, 40);
     g.addColorStop(0, 'rgba(255,245,190,0.85)');
@@ -3147,11 +3186,11 @@
   /* ============================================================
      spawning / combat
      ============================================================ */
-  function spawnCollectible() {
+  function spawnCollectible(golden) {
     const y = rnd(H * 0.10, H * 0.58);
     collectibles.push({
       x: W + 60, y, baseY: y,
-      r: 22 * SC, phase: rnd(0, TAU), bob: rnd(8, 18)
+      r: (golden ? 30 : 22) * SC, phase: rnd(0, TAU), bob: rnd(8, 18), golden: !!golden
     });
   }
 
@@ -3302,6 +3341,7 @@
   }
 
   function onRescue(c) {
+    const golden = !!c.golden;
     const mult = game.combo;
     const gain = Math.round(15 * mult);
     game.score += gain;
@@ -3310,11 +3350,18 @@
     game.combo = Math.min(9, game.combo + 1);
     game.comboTimer = 3.4;
     game.boostEnergy = Math.min(1, Math.round((game.boostEnergy + 1 / 15) * 1000) / 1000); // 15 звёзд — полная шкала «Битвы насмерть»
-    burst(c.x, c.y, 16, '#ffd76a', 240, 0.6, 3.2);
-    waves.push({ x: c.x, y: c.y, r: 10, max: 60, t: 0, life: 0.55, color: 'rgba(255,220,120,0.9)' });
+    if (golden) game.boostEnergy = 1;
+    burst(c.x, c.y, golden ? 34 : 16, golden ? '#ffec8a' : '#ffd76a', golden ? 340 : 240, golden ? 0.85 : 0.6, golden ? 4 : 3.2);
+    waves.push({ x: c.x, y: c.y, r: 10, max: golden ? 110 : 60, t: 0, life: golden ? 0.8 : 0.55, color: golden ? 'rgba(255,230,130,0.95)' : 'rgba(255,220,120,0.9)' });
     floaters.push({ x: c.x, y: c.y - 16, text: '+' + gain, color: '#ffe27a', life: 1.1, max: 1.1, size: 22 });
-    sfxRescue();
-    game.shake = Math.max(game.shake, 2.5);
+    if (golden) {
+      floaters.push({ x: c.x, y: c.y - 50, text: 'ШКАЛА ЗАПОЛНЕНА', color: '#ffe88a', life: 1.5, max: 1.5, size: 20 });
+      sfxGolden();
+      game.shake = Math.max(game.shake, 5);
+    } else {
+      sfxRescue();
+      game.shake = Math.max(game.shake, 2.5);
+    }
     if (game.rescued % 10 === 0 && game.health < game.maxHealth) {
       game.health++;
       floaters.push({ x: player.x, y: player.y - 40, text: '+1 ♥', color: '#ff7b8a', life: 1.4, max: 1.4, size: 24 });
@@ -3445,9 +3492,14 @@
   }
 
   function updateSpawns(dt) {
+    if (!boss.active) game.goldenT -= dt;
     game.spawnCollect -= dt;
     if (game.spawnCollect <= 0) {
-      if (!boss.active) spawnCollectible();
+      if (!boss.active) {
+        const golden = game.goldenT <= 0;
+        spawnCollectible(golden);
+        if (golden) game.goldenT = rnd(15, 20);
+      }
       game.spawnCollect = Math.max(0.72, 1.45 - game.elapsed * 0.006) + rnd(0, 0.45);
     }
     if (boss.active) { game.spawnEnemy = Math.max(game.spawnEnemy, 1.1); return; }
@@ -3839,6 +3891,7 @@
     game.boostEnergy = 1;
     game.spawnCollect = 0.7;
     game.spawnEnemy = 2.2;
+    game.goldenT = rnd(15, 20);
     game.dyingT = 0;
     game.earnedScore = 0;
     game.nextBossAt = BOSS_SCORE;
