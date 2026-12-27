@@ -82,6 +82,58 @@
     backdrop-filter:blur(2px);
     transition:opacity .35s ease,visibility .35s}
   .overlay.hidden{opacity:0;visibility:hidden;pointer-events:none}
+
+  /* Кинематографическое вступление перед началом полёта */
+  .intro-overlay{z-index:24;align-items:center;justify-content:center;text-align:center;
+    padding:24px 20px;
+    background:
+      radial-gradient(ellipse at 50% 43%,rgba(27,58,112,.34),rgba(4,7,24,.82) 64%),
+      linear-gradient(180deg,rgba(2,5,18,.72),rgba(2,4,15,.94));
+    backdrop-filter:blur(3px) saturate(1.12)}
+  .intro-sheet{width:min(850px,92vw);margin:auto;display:flex;flex-direction:column;
+    align-items:center;gap:clamp(14px,2.4vh,24px);padding:clamp(16px,4vw,44px) 0}
+  .intro-kicker{font-family:'Arial Black','Segoe UI',sans-serif;
+    font-size:clamp(9px,1.35vw,12px);letter-spacing:.34em;color:#83caff;
+    text-shadow:0 0 20px rgba(90,170,255,.85);text-transform:uppercase;
+    animation:introFade .9s ease both}
+  .intro-title{max-width:820px;margin:0;font-family:Georgia,'Times New Roman',serif;
+    font-weight:400;font-size:clamp(25px,5.1vw,54px);line-height:1.16;
+    letter-spacing:.045em;text-transform:uppercase;color:#e5efff;
+    text-shadow:0 0 22px rgba(112,177,255,.42),0 3px 12px rgba(0,0,0,.9);
+    animation:introRise 1.15s .12s ease both}
+  .intro-divider{width:min(230px,42vw);height:1px;
+    background:linear-gradient(90deg,transparent,rgba(130,202,255,.85),transparent);
+    box-shadow:0 0 14px rgba(92,173,255,.6);animation:introFade 1.2s .35s ease both}
+  .intro-copy{max-width:960px;display:flex;flex-direction:column;gap:clamp(10px,1.8vh,17px);
+    font-family:Georgia,'Times New Roman',serif;font-size:clamp(18px,2.25vw,25px);
+    font-weight:600;line-height:1.62;letter-spacing:.012em;color:#edf4ff;
+    text-shadow:0 2px 12px rgba(0,0,0,.98),0 0 18px rgba(100,155,230,.2)}
+  .intro-copy p{margin:0;animation:introRise 1.2s ease both}
+  .intro-copy p:nth-child(1){animation-delay:.45s}
+  .intro-copy p:nth-child(2){animation-delay:1.05s}
+  .intro-copy .intro-emphasis{color:#fff0c7;font-style:italic;
+    text-shadow:0 0 18px rgba(255,190,110,.34),0 2px 12px rgba(0,0,0,.98);
+    animation-delay:1.55s}
+  @keyframes introFade{from{opacity:0}to{opacity:1}}
+  @keyframes introRise{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:translateY(0)}}
+  @media (max-width:600px){
+    .intro-sheet{width:91vw;gap:clamp(12px,2vh,19px)}
+    .intro-kicker{letter-spacing:.2em}
+    .intro-title{font-size:clamp(23px,6.2vw,38px);letter-spacing:.025em}
+    .intro-copy{font-size:clamp(16px,4.2vw,20px);line-height:1.55}
+  }
+  @media (max-height:620px){
+    .intro-sheet{gap:9px;padding:7px 0}
+    .intro-copy{gap:7px;line-height:1.45;font-size:clamp(15px,2vw,19px)}
+    .intro-title{font-size:clamp(22px,4.5vw,39px)}
+    .intro-actions{margin-top:0}
+    .intro-actions .btn{min-height:42px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .intro-kicker,.intro-title,.intro-divider,.intro-copy p,.intro-actions{
+      animation:none!important}
+  }
+
   .sheet{margin:auto;display:flex;flex-direction:column;align-items:center;
     gap:clamp(10px,1.8vh,20px);text-align:center;width:100%}
   .kicker{font-family:'Arial Black',sans-serif;font-size:clamp(9px,1.4vw,12px);
@@ -188,10 +240,130 @@
   .rule-list li{margin:4px 0}
   .rule-card b{color:#fff4d0}
   .rule-card .rule-foot{margin-top:8px;font-size:clamp(10px,1.05vw,12px);color:#a9c3ea}
+
+  /* ---------- наглядные схемы в разделе «Как играть» ---------- */
+  .howto-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+    margin-bottom:15px;padding:12px;border:1px solid rgba(110,170,255,.2);border-radius:12px;
+    background:linear-gradient(115deg,rgba(13,25,60,.72),rgba(7,12,34,.68))}
+  .howto-flow-item{min-width:0;display:flex;align-items:center;gap:10px;padding:7px 9px;
+    border-radius:9px;background:rgba(50,85,155,.12)}
+  .howto-flow-art{width:54px;height:46px;flex:0 0 54px;display:grid;place-items:center;
+    border-radius:9px;background:radial-gradient(circle,rgba(65,135,255,.2),rgba(14,24,58,.12) 72%)}
+  .howto-flow-art svg{width:52px;height:42px;overflow:visible}
+  .howto-flow-copy{min-width:0;display:flex;flex-direction:column;gap:3px}
+  .howto-flow-copy b{font-family:'Arial Black',sans-serif;font-size:clamp(10px,1vw,12px);
+    letter-spacing:.1em;color:#ffe7a8}
+  .howto-flow-copy span{font-size:clamp(10px,1vw,12px);line-height:1.35;color:#a9c6ed}
+  .energy-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 12px}
+  .energy-item{display:flex;align-items:center;gap:8px;min-width:0;padding:7px 8px;
+    border-radius:9px;border:1px solid rgba(120,165,230,.16);background:rgba(7,14,38,.44)}
+  .energy-gem{position:relative;width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;
+    clip-path:polygon(50% 0,87% 27%,100% 68%,50% 100%,0 68%,13% 27%);
+    filter:drop-shadow(0 0 7px currentColor)}
+  .energy-gem::before{content:'';position:absolute;inset:2px;clip-path:inherit;
+    border:1px solid rgba(255,255,255,.6);background:linear-gradient(145deg,rgba(255,255,255,.68),transparent 40%)}
+  .energy-gem span{position:relative;z-index:1;font-family:'Segoe UI Symbol',sans-serif;
+    font-size:17px;font-weight:900;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.8)}
+  .energy-yellow{color:#ffd75a;background:linear-gradient(145deg,#fff1a1,#d58a13 65%,#8c4d09)}
+  .energy-blue{color:#66e8ff;background:linear-gradient(145deg,#d9ffff,#38c9ff 55%,#1767c5)}
+  .energy-purple{color:#c5a0ff;background:linear-gradient(145deg,#f3d9ff,#a76cff 55%,#5632a9)}
+  .energy-red{color:#ff8297;background:linear-gradient(145deg,#ffd2d8,#ff5472 55%,#a51e43)}
+  .energy-white{color:#eaf7ff;background:linear-gradient(145deg,#fff,#b8e4ff 55%,#7099d4)}
+  .energy-big{color:#ffe28a;background:linear-gradient(145deg,#fff8c7,#ffc629 55%,#d16a0b)}
+  .energy-item-copy{min-width:0;display:flex;flex-direction:column;gap:2px}
+  .energy-item-copy b{font-size:clamp(10px,1.05vw,12px);color:#f5e9c8;letter-spacing:.04em}
+  .energy-item-copy small{font-size:clamp(9px,.95vw,11px);line-height:1.25;color:#9eb9e1}
+  .rule-diagram{margin:10px 0 11px;padding:10px 12px;border:1px solid rgba(110,170,255,.18);
+    border-radius:10px;background:radial-gradient(120% 150% at 50% 0,rgba(40,84,160,.2),rgba(4,9,26,.42))}
+  .beam-lane{height:56px;position:relative;display:flex;align-items:center;justify-content:space-between;
+    padding:0 9px;overflow:hidden}
+  .guide-ship{position:relative;z-index:2;width:56px;height:40px;flex:0 0 56px;
+    filter:drop-shadow(0 0 7px rgba(105,205,255,.6))}
+  .guide-beam{height:4px;flex:1;margin:0 5px;border-radius:99px;
+    background:linear-gradient(90deg,rgba(255,194,88,.12),#fff1b1 28%,#ffb34e 75%,rgba(255,130,60,.2));
+    box-shadow:0 0 9px #ffbd62,0 0 20px rgba(255,135,62,.7)}
+  .guide-target{width:40px;height:34px;flex:0 0 40px;display:grid;place-items:center;
+    border:1px solid rgba(255,130,110,.42);border-radius:7px;background:rgba(125,40,47,.2);
+    color:#ffb4a0;font-size:21px;text-shadow:0 0 10px rgba(255,80,80,.8)}
+  .diagram-caption{margin-top:4px;text-align:center;font-size:clamp(9px,.95vw,11px);
+    color:#a9c4e9;letter-spacing:.04em}
+  .ram-lane{height:62px;display:flex;align-items:center;gap:7px;padding:0 6px}
+  .ram-ship{width:58px;height:42px;flex:0 0 58px;filter:drop-shadow(0 0 8px rgba(80,210,255,.8))}
+  .ram-trail{height:3px;flex:1;position:relative;border-radius:99px;
+    background:linear-gradient(90deg,rgba(72,190,255,.08),#9beaff 55%,#fff 100%);
+    box-shadow:0 0 12px rgba(70,200,255,.8)}
+  .ram-trail::after{content:'›';position:absolute;right:-2px;top:-18px;color:#c9f7ff;
+    font-size:31px;text-shadow:0 0 12px #63dfff}
+  .ram-impact{width:44px;height:44px;flex:0 0 44px;border:2px solid rgba(116,224,255,.85);
+    border-radius:50%;display:grid;place-items:center;color:#e7fbff;font-size:21px;
+    box-shadow:0 0 10px rgba(65,190,255,.55),inset 0 0 13px rgba(65,190,255,.3)}
+  .boss-evolution{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 12px}
+  .boss-phase{min-width:0;padding:9px 7px;border-radius:9px;text-align:center;
+    border:1px solid rgba(120,160,230,.2);background:rgba(5,12,34,.48)}
+  .boss-phase:nth-child(2){border-color:rgba(255,180,90,.32)}
+  .boss-phase:nth-child(3){border-color:rgba(255,85,95,.38);
+    background:linear-gradient(145deg,rgba(95,25,50,.3),rgba(8,12,34,.55))}
+  .boss-phase-title{display:block;font-family:'Arial Black',sans-serif;font-size:clamp(9px,.95vw,11px);
+    color:#ffe5a0;letter-spacing:.08em}
+  .boss-mini{height:44px;position:relative;display:flex;align-items:center;justify-content:center;gap:5px;margin:5px 0}
+  .boss-mini-hull{width:58px;height:28px;position:relative;border-radius:48% 16% 16% 48%;
+    transform:skewX(-18deg);background:linear-gradient(180deg,#9aa9bd,#354969 48%,#172b4d);
+    border:1px solid rgba(175,210,255,.6);box-shadow:0 0 12px rgba(80,145,255,.25)}
+  .boss-mini-hull::before{content:'';position:absolute;left:8px;right:10px;top:5px;height:4px;
+    border-radius:8px;background:linear-gradient(90deg,#d7eaff,#6498d9)}
+  .boss-mini-nodes{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    display:flex;gap:8px;align-items:center}
+  .boss-mini-nodes i{display:block;width:9px;height:9px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#fffbd0,#ffcf4d 45%,#bd6816);
+    border:1px solid #fff0a5;box-shadow:0 0 8px #ffc94f}
+  .boss-phase:nth-child(3) .boss-mini-nodes i{background:radial-gradient(circle,#fff,#ff6977 48%,#a31338);
+    border-color:#ffb0ac;box-shadow:0 0 10px #ff526d}
+  .boss-phase-note{display:block;font-size:clamp(9px,.9vw,10px);line-height:1.3;color:#9fb9df}
+
+  /* Визуальный атлас противников в справке */
+  .enemy-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:10px 0 13px}
+  .enemy-card{min-width:0;padding:9px 8px 8px;border-radius:10px;
+    border:1px solid rgba(115,158,220,.2);
+    background:linear-gradient(155deg,rgba(13,25,55,.78),rgba(5,10,27,.72));
+    text-align:center;overflow:hidden}
+  .enemy-art{height:74px;display:grid;place-items:center;position:relative;
+    border-radius:8px;margin-bottom:6px;
+    background:radial-gradient(ellipse at 50% 52%,rgba(73,119,190,.18),rgba(9,16,38,.06) 72%)}
+  .enemy-art svg{width:100%;height:72px;max-width:150px;overflow:visible}
+  .enemy-card b{display:block;font-family:'Arial Black',sans-serif;
+    font-size:clamp(10px,1vw,12px);letter-spacing:.045em;color:#ffe7b0;line-height:1.25}
+  .enemy-card small{display:block;margin-top:3px;font-size:clamp(9px,.9vw,10.5px);
+    line-height:1.32;color:#9fb9df}
+  .enemy-tag{display:inline-block;margin-top:5px;padding:2px 6px;border-radius:99px;
+    border:1px solid rgba(129,176,244,.22);color:#89c8ff;font-size:8px;
+    letter-spacing:.08em;text-transform:uppercase}
   @media (max-width:760px){
+    .enemy-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .enemy-art{height:68px}
+    .enemy-art svg{height:66px}
+  }
+  @media (max-width:360px){
+    .enemy-card{padding:7px 5px}
+    .enemy-gallery{gap:6px}
+  }
+  @media (max-width:760px){
+    .controls-grid,.rules-grid{grid-template-columns:1fr}
     .controls-grid,.rules-grid{grid-template-columns:1fr}
     .info-title{font-size:clamp(30px,8vw,46px)}
     .control-row{grid-template-columns:minmax(108px,auto) minmax(0,1fr)}
+  }
+  @media (max-width:540px){
+    .howto-flow{grid-template-columns:1fr;gap:5px;padding:8px}
+    .howto-flow-item{padding:5px 7px}
+    .howto-flow-art{width:46px;height:40px;flex-basis:46px}
+    .howto-flow-art svg{width:45px;height:37px}
+    .energy-legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+    .energy-item{padding:6px}
+    .energy-gem{width:27px;height:27px;flex-basis:27px}
+    .boss-evolution{gap:5px}
+    .boss-phase{padding:8px 4px}
+    .boss-mini-hull{width:48px}
+    .boss-mini-nodes{gap:5px}
   }
   @media (max-width:440px){
     .menu-links{gap:8px}
@@ -246,6 +418,10 @@
   .boss-hint{margin-top:6px;font-family:'Arial Black','Segoe UI',sans-serif;font-size:clamp(9px,.85vw,11px);letter-spacing:.14em;color:#ffcf8f;opacity:.88;
     text-shadow:0 1px 4px rgba(0,0,0,.95),0 0 10px rgba(255,130,30,.5)}
   .boss-hint b{color:#fff3c9}
+  .boss-stage{margin-top:5px;font-family:'Arial Black','Segoe UI',sans-serif;font-size:clamp(8px,.72vw,10px);letter-spacing:.18em;
+    color:#f5d69c;opacity:.94;text-shadow:0 0 10px rgba(255,150,55,.55),0 1px 4px rgba(0,0,0,.95);transition:color .25s,text-shadow .25s}
+  .boss-hud[data-stage="1"] .boss-stage{color:#ffb36b;text-shadow:0 0 13px rgba(255,104,35,.8),0 1px 4px rgba(0,0,0,.95)}
+  .boss-hud[data-stage="2"] .boss-stage{color:#ff755f;text-shadow:0 0 16px rgba(255,45,24,.95),0 1px 4px rgba(0,0,0,.95);animation:bossRage .55s ease-in-out infinite alternate}
   @keyframes bossRage{from{filter:brightness(.9)}to{filter:brightness(1.28)}}
 
   .boss-alert{position:absolute;left:50%;top:21%;z-index:16;width:min(94vw,1500px);transform:translate(-50%,0) scale(.92);text-align:center;pointer-events:none;
@@ -265,6 +441,7 @@
     .boss-alert .ba-kicker{font-size:8px;letter-spacing:.2em}
     .boss-alert .ba-sub{letter-spacing:.26em}
   }
+
 </style>
 </head>
 <body>
@@ -291,6 +468,7 @@
   <div class="boss-hud" id="bossHud">
     <div class="boss-name"><b>ПЛАНЕТОЙД БЕССМЕРТНОГО</b> <small>· ХРАНИТЕЛЬ МЁРТВОГО КУБА</small></div>
     <div class="boss-bar" id="bossBar"><div class="boss-bar-fill" id="bossBarFill"></div></div>
+    <div class="boss-stage" id="bossStage">ФАЗА I · 3 УЗЛА АКТИВНЫ</div>
     <div class="boss-hint">БЕЙ ЛУЧОМ ИЛИ ТАРАНОМ В <b>ЗОЛОТЫЕ УЗЛЫ</b></div>
   </div>
   <div class="boss-alert" id="bossAlert">
@@ -316,6 +494,15 @@
         <button class="btn-menu" id="btnHowto" type="button">Как играть</button>
       </div>
       <div class="best" id="menuBest">Рекорд: 0</div>
+    </div>
+  </div>
+
+  <div class="overlay intro-overlay hidden" id="introScreen"
+       aria-live="polite" aria-label="Предыстория перед началом полёта">
+    <div class="intro-sheet">
+      <div class="intro-copy">
+        <p>Четырехмерный слой вселенной, где-то в пространстве темных энергий</p>
+      </div>
     </div>
   </div>
 
@@ -361,6 +548,43 @@
         <div class="kicker">Светоч · Справка</div>
         <h2 class="info-title">Как играть</h2>
         <div class="panel info-panel">
+          <div class="howto-flow" role="img" aria-label="Три шага: управляйте Светочем, собирайте энергоны, атакуйте врагов">
+            <div class="howto-flow-item">
+              <div class="howto-flow-art" aria-hidden="true">
+                <svg viewBox="0 0 64 44">
+                  <path d="M7 22H23" stroke="#7abfff" stroke-width="2" stroke-dasharray="3 4" opacity=".8"/>
+                  <path d="M17 16L24 22L17 28" fill="none" stroke="#a9dcff" stroke-width="2"/>
+                  <path d="M27 22L39 10L55 18L60 22L55 26L39 34Z" fill="#b9eaff" stroke="#e9fbff" stroke-width="1.2"/>
+                  <path d="M35 22L47 20L54 22L47 24Z" fill="#4a8bd1"/>
+                  <path d="M26 18L20 14M26 26L20 30" stroke="#60d9ff" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="43" cy="22" r="2.2" fill="#fff3a8"/>
+                </svg>
+              </div>
+              <div class="howto-flow-copy"><b>1 · УПРАВЛЯЙ</b><span>Веди Светоч мышью, пальцем или клавишами.</span></div>
+            </div>
+            <div class="howto-flow-item">
+              <div class="howto-flow-art" aria-hidden="true">
+                <svg viewBox="0 0 64 44">
+                  <path d="M32 3L45 14L41 34L32 41L23 34L19 14Z" fill="#ffcf4e" stroke="#fff1a8" stroke-width="1.5"/>
+                  <path d="M32 8L39 16L35 32L32 36L29 32L25 16Z" fill="#fff4b8"/>
+                  <path d="M7 9L11 13M53 8L49 13M8 34L13 31M55 33L50 30" stroke="#6bdfff" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="32" cy="21" r="4" fill="#fff"/>
+                </svg>
+              </div>
+              <div class="howto-flow-copy"><b>2 · СОБИРАЙ</b><span>Энергоны дают очки и полезные усиления.</span></div>
+            </div>
+            <div class="howto-flow-item">
+              <div class="howto-flow-art" aria-hidden="true">
+                <svg viewBox="0 0 64 44">
+                  <path d="M5 22H49" stroke="#ffbf64" stroke-width="4" stroke-linecap="round" opacity=".95"/>
+                  <path d="M39 13L55 22L39 31" fill="none" stroke="#fff0b0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M8 17L18 22L8 27Z" fill="#bceaff" stroke="#e8fbff" stroke-width="1"/>
+                  <path d="M54 10V34M49 13L59 31M59 13L49 31" stroke="#ff806c" stroke-width="1.2" opacity=".7"/>
+                </svg>
+              </div>
+              <div class="howto-flow-copy"><b>3 · АТАКУЙ</b><span>Используй плазменный луч и таран.</span></div>
+            </div>
+          </div>
           <div class="rules-grid">
             <section class="rule-card">
               <h3>Цель</h3>
@@ -368,21 +592,234 @@
             </section>
             <section class="rule-card">
               <h3>Энергоны и жизнь</h3>
-              <p>Каждый энергон даёт <b>15 × текущее комбо</b> очков. Комбо растёт с каждым следующим собранным энергоном до <b>×9</b>; если не собирать энергоны 3,4 секунды, оно сбрасывается. Урон тоже сбрасывает комбо. Каждый <b>10-й</b> энергон восстанавливает сердце, если здоровье не полное. После любого урона светоч <b>1,7 секунды</b> неуязвим.</p>
-              <p>Обычные энергоны заполняют шкалу «Битва насмерть»: <b>15 энергонов — полная шкала</b> (примерно 6,7% за энергон). В начале полёта она уже полная.</p>
-              <p><b>Большой энергон</b> — редкий, крупнее и ярче обычного. Появляется примерно раз в <b>15–20 секунд</b> вместо обычного энергона (вне боя с боссом): даёт те же очки, комбо и прогресс лечения, а также <b>полностью заполняет шкалу «Битва насмерть»</b>.</p>
+              <div class="energy-legend" role="img" aria-label="Шесть типов энергонов: жёлтый обычный, голубой ускоряет луч, фиолетовый пополняет таран, красный лечит, белый защищает, большой золотой полностью заряжает таран">
+                <div class="energy-item"><span class="energy-gem energy-yellow"><span>✦</span></span><span class="energy-item-copy"><b>Жёлтый</b><small>Очки и шкала</small></span></div>
+                <div class="energy-item"><span class="energy-gem energy-blue"><span>ϟ</span></span><span class="energy-item-copy"><b>Голубой</b><small>Быстрый луч</small></span></div>
+                <div class="energy-item"><span class="energy-gem energy-purple"><span>✧</span></span><span class="energy-item-copy"><b>Фиолетовый</b><small>Энергия тарана</small></span></div>
+                <div class="energy-item"><span class="energy-gem energy-red"><span>♥</span></span><span class="energy-item-copy"><b>Красный</b><small>Восстановление сердца</small></span></div>
+                <div class="energy-item"><span class="energy-gem energy-white"><span>⬡</span></span><span class="energy-item-copy"><b>Белый</b><small>Защита</small></span></div>
+                <div class="energy-item"><span class="energy-gem energy-big"><span>✹</span></span><span class="energy-item-copy"><b>Большой золотой</b><small>Полный заряд тарана</small></span></div>
+              </div>
+              <p>Каждый энергон даёт <b>15 × текущее комбо</b> очков. Комбо растёт с каждым следующим собранным энергоном до <b>×9</b>; если не собирать энергоны 3,4 секунды, оно сбрасывается. Урон тоже сбрасывает комбо. Каждый <b>10-й</b> подобранный энергон восстанавливает сердце, если здоровье не полное. После получения урона светоч <b>1,7 секунды</b> неуязвим.</p>
+              <p><b>Жёлтый</b> — обычный энергон: добавляет 1/15 шкалы «Битва насмерть». <b>Голубой</b> — ускоряет перезарядку луча до 0,42 секунды на 6 секунд. <b>Фиолетовый</b> — заполняет 35% шкалы тарана. <b>Красный</b> — восстанавливает сердце; при полном здоровье даёт ещё 20% шкалы. <b>Белый</b> — защищает от урона 2,5 секунды.</p>
+              <p><b>Большой золотой энергон</b> — редкий, крупнее и ярче обычного. Появляется примерно раз в <b>15–20 секунд</b> вместо обычного энергона (вне боя с боссом): даёт очки и комбо, а также <b>полностью заполняет шкалу «Битва насмерть»</b>.</p>
             </section>
             <section class="rule-card">
               <h3>Плазменный луч</h3>
+              <div class="rule-diagram" role="img" aria-label="Светоч выпускает горизонтальный плазменный луч и поражает врага впереди">
+                <div class="beam-lane">
+                  <svg class="guide-ship" viewBox="0 0 64 44" aria-hidden="true">
+                    <path d="M5 22L28 8L54 16L62 22L54 28L28 36Z" fill="#a9e8ff" stroke="#effcff" stroke-width="1.4"/>
+                    <path d="M22 22L42 18L55 22L42 26Z" fill="#397fbd"/>
+                    <circle cx="39" cy="22" r="3" fill="#fff5bf"/>
+                    <path d="M7 17L1 13M7 27L1 31" stroke="#55dfff" stroke-width="2.4" stroke-linecap="round"/>
+                  </svg>
+                  <div class="guide-beam"></div>
+                  <div class="guide-target" aria-hidden="true">✹</div>
+                </div>
+                <div class="diagram-caption">ЛКМ / ПРОБЕЛ → ПРОБИВАЮЩИЙ ВЫСТРЕЛ ПО ГОРИЗОНТАЛИ</div>
+              </div>
               <p><b>ЛКМ</b> или <b>Пробел</b> запускает плазменный луч вперёд по горизонтали. Он прошивает всех врагов на своей высоте, сбивает вражеские снаряды и мины, а первым же выстрелом снимает энергощит крейсера. Перезарядка — <b>0,78 секунды</b>.</p>
             </section>
             <section class="rule-card">
               <h3>Битва насмерть</h3>
+              <div class="rule-diagram" role="img" aria-label="Светоч окружён энергетическим щитом и таранит противника">
+                <div class="ram-lane">
+                  <svg class="ram-ship" viewBox="0 0 64 44" aria-hidden="true">
+                    <path d="M5 22L28 8L54 16L62 22L54 28L28 36Z" fill="#b9f4ff" stroke="#fff" stroke-width="1.4"/>
+                    <path d="M22 22L42 18L55 22L42 26Z" fill="#398ec2"/>
+                    <circle cx="39" cy="22" r="3" fill="#fff"/>
+                    <path d="M7 17L1 13M7 27L1 31" stroke="#6be7ff" stroke-width="2.4" stroke-linecap="round"/>
+                    <circle cx="32" cy="22" r="20" fill="none" stroke="#6ce8ff" stroke-width="1.3" stroke-dasharray="4 3" opacity=".8"/>
+                  </svg>
+                  <div class="ram-trail"></div>
+                  <div class="ram-impact" aria-hidden="true">✦</div>
+                </div>
+                <div class="diagram-caption">УДЕРЖИВАЙ SHIFT / ПКМ → ЩИТ, УСКОРЕНИЕ И ТАРАН</div>
+              </div>
               <p>Удерживайте <b>Shift</b> или <b>ПКМ</b> на игровом поле. Светоч становится <b>неуязвимым</b>, летит быстрее и тараном уничтожает обычных врагов, их снаряды и мины. Пока режим активен, шкала расходуется; когда она опустеет, режим отключится.</p>
-              <p>Против босса таран бьёт ближайший живой золотой узел. Полная шкала — 15 обычных энергонов; Большой энергон заполняет её целиком.</p>
+              <p>Против босса таран бьёт ближайший живой золотой узел. Обычный, голубой, красный и белый энергоны дают по 1/15 шкалы, фиолетовый — 35%, а большой золотой заполняет шкалу целиком.</p>
             </section>
             <section class="rule-card wide">
               <h3>Противники</h3>
+              <div class="enemy-gallery" role="group" aria-label="Внешний вид семи типов противников">
+                <div class="enemy-card">
+                  <div class="enemy-art">
+                    <svg viewBox="0 0 140 74" role="img" aria-label="Боевой дрон — тёмная сферическая машина с четырьмя вращающимися боковыми элементами">
+                      <g stroke="#8298c2" stroke-width="2" opacity=".8" fill="none">
+                        <path d="M70 37L43 14M70 37L97 14M70 37L43 60M70 37L97 60"/>
+                        <ellipse cx="39" cy="11" rx="12" ry="3.5" transform="rotate(35 39 11)"/>
+                        <ellipse cx="101" cy="11" rx="12" ry="3.5" transform="rotate(-35 101 11)"/>
+                        <ellipse cx="39" cy="63" rx="12" ry="3.5" transform="rotate(-35 39 63)"/>
+                        <ellipse cx="101" cy="63" rx="12" ry="3.5" transform="rotate(35 101 63)"/>
+                      </g>
+                      <circle cx="70" cy="37" r="20" fill="#222b3c" stroke="#7388b2" stroke-width="2"/>
+                      <circle cx="64" cy="30" r="8" fill="#596982" opacity=".65"/>
+                      <circle cx="70" cy="37" r="13" fill="#7e2931" opacity=".55"/>
+                      <circle cx="70" cy="37" r="9" fill="#ff5748" opacity=".35"/>
+                      <circle cx="70" cy="37" r="4" fill="#fff1df"/>
+                    </svg>
+                  </div>
+                  <b>Боевой дрон</b>
+                  <small>Четыре вращающихся элемента, красный центральный излучатель.</small>
+                  <span class="enemy-tag">Одиночный выстрел</span>
+                </div>
+
+                <div class="enemy-card">
+                  <div class="enemy-art">
+                    <svg viewBox="0 0 140 74" role="img" aria-label="Ракета — узкий тёмный снаряд с красным двигателем и огненным следом">
+                      <defs>
+                        <linearGradient id="missileHullGuide" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0" stop-color="#65758d"/>
+                          <stop offset=".55" stop-color="#303a4d"/>
+                          <stop offset="1" stop-color="#171e2b"/>
+                        </linearGradient>
+                        <linearGradient id="missileFlameGuide" x1="1" y1="0" x2="0" y2="0">
+                          <stop offset="0" stop-color="#ffdca0"/>
+                          <stop offset=".55" stop-color="#ff7439" stop-opacity=".85"/>
+                          <stop offset="1" stop-color="#ff552f" stop-opacity="0"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M14 37L53 28L68 32L68 42L53 46Z" fill="url(#missileFlameGuide)"/>
+                      <path d="M48 37L63 21L103 27L119 37L103 47L63 53Z" fill="url(#missileHullGuide)" stroke="#8795aa" stroke-width="1.5"/>
+                      <path d="M78 28L98 31L108 37L98 43L78 46Z" fill="#46546b"/>
+                      <path d="M88 28L99 20L104 29M88 46L99 54L104 45" fill="#263346" stroke="#8291aa" stroke-width="1.2"/>
+                      <circle cx="104" cy="37" r="3.5" fill="#ff6551"/>
+                      <path d="M69 32L91 37L69 42Z" fill="#aebbd0" opacity=".55"/>
+                    </svg>
+                  </div>
+                  <b>Ракета</b>
+                  <small>Маневрирует и доворачивает в сторону Светоча.</small>
+                  <span class="enemy-tag">Самонаведение</span>
+                </div>
+
+                <div class="enemy-card">
+                  <div class="enemy-art">
+                    <svg viewBox="0 0 140 74" role="img" aria-label="Тяжёлый дрон — массивный шестигранный корпус с красным ядром">
+                      <circle cx="70" cy="37" r="31" fill="none" stroke="#e45b55" stroke-width="2" opacity=".28"/>
+                      <path d="M70 7L97 22L97 52L70 67L43 52L43 22Z" fill="#1b2232" stroke="#5d6b87" stroke-width="2.5"/>
+                      <path d="M70 13L90 25L90 49L70 61L50 49L50 25Z" fill="#333f56" stroke="#7886a4" stroke-width="1.4"/>
+                      <path d="M70 15L85 28L80 50L70 58L60 50L55 28Z" fill="#232e41"/>
+                      <circle cx="70" cy="37" r="18" fill="#ff563e" opacity=".25"/>
+                      <circle cx="70" cy="37" r="11" fill="#e94a3f" opacity=".55"/>
+                      <circle cx="70" cy="37" r="5" fill="#fff0d0"/>
+                      <path d="M51 18L45 13M89 18L95 13M51 56L45 61M89 56L95 61" stroke="#a3b0c8" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <b>Тяжёлый дрон</b>
+                  <small>Бронированный шестигранный корпус, три единицы прочности.</small>
+                  <span class="enemy-tag">3 HP · Частый огонь</span>
+                </div>
+
+                <div class="enemy-card">
+                  <div class="enemy-art">
+                    <svg viewBox="0 0 140 74" role="img" aria-label="Крейсер — длинный бронированный корабль с башнями и голубыми двигателями">
+                      <defs>
+                        <linearGradient id="cruiserHullGuide" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0" stop-color="#7889a5"/>
+                          <stop offset=".42" stop-color="#35445e"/>
+                          <stop offset="1" stop-color="#111b2e"/>
+                        </linearGradient>
+                        <linearGradient id="cruiserShieldGuide" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0" stop-color="#8ceaff" stop-opacity=".06"/>
+                          <stop offset=".5" stop-color="#73dfff" stop-opacity=".28"/>
+                          <stop offset="1" stop-color="#8ceaff" stop-opacity=".06"/>
+                        </linearGradient>
+                      </defs>
+                      <ellipse cx="69" cy="37" rx="57" ry="28" fill="url(#cruiserShieldGuide)" stroke="#70dfff" stroke-width="1.5" opacity=".8"/>
+                      <path d="M9 37Q18 29 36 29L55 22L91 17Q113 19 131 37Q113 55 91 57L55 52L36 45Q18 45 9 37Z" fill="url(#cruiserHullGuide)" stroke="#b1c4df" stroke-width="1.4"/>
+                      <path d="M31 37L54 30L101 28Q111 37 101 46L54 44Z" fill="#263751" stroke="#8298b8" stroke-width="1"/>
+                      <path d="M58 31L80 27L90 37L80 47L58 43Z" fill="#18263b" stroke="#8ca4c7"/>
+                      <path d="M65 33L82 32L87 37L82 42L65 41Z" fill="#6db8dd"/>
+                      <g fill="#364861" stroke="#b8c8dd" stroke-width="1">
+                        <ellipse cx="48" cy="26" rx="7" ry="3.5"/><ellipse cx="48" cy="48" rx="7" ry="3.5"/>
+                        <ellipse cx="82" cy="22" rx="7" ry="3.5"/><ellipse cx="82" cy="52" rx="7" ry="3.5"/>
+                      </g>
+                      <g stroke="#86dfff" stroke-width="3" stroke-linecap="round">
+                        <path d="M128 27L137 27M130 37L139 37M128 47L137 47"/>
+                      </g>
+                      <g fill="#ffca83"><circle cx="28" cy="34" r="1.3"/><circle cx="28" cy="40" r="1.3"/></g>
+                    </svg>
+                  </div>
+                  <b>Крейсер</b>
+                  <small>Крупный корабль с энергощитом и веерными залпами.</small>
+                  <span class="enemy-tag">24 HP · Щит</span>
+                </div>
+
+                <div class="enemy-card">
+                  <div class="enemy-art">
+                    <svg viewBox="0 0 140 74" role="img" aria-label="Минный заградитель — угловатый тёмный корабль с оранжевыми боковыми установками">
+                      <defs>
+                        <linearGradient id="minerHullGuide" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0" stop-color="#72563a"/>
+                          <stop offset=".5" stop-color="#33241c"/>
+                          <stop offset="1" stop-color="#130d0b"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M23 37L46 19L94 13L119 25L119 49L94 61L46 55Z" fill="url(#minerHullGuide)" stroke="#ba8c59" stroke-width="1.6"/>
+                      <path d="M29 37L53 31L92 28L106 37L92 46L53 43Z" fill="#483222" stroke="#805c3b" stroke-width="1"/>
+                      <path d="M78 21L91 17L103 25L93 30L78 28ZM78 53L91 57L103 49L93 44L78 46Z" fill="#ff8d3f"/>
+                      <ellipse cx="95" cy="25" rx="5" ry="3" fill="#281b16"/>
+                      <ellipse cx="95" cy="49" rx="5" ry="3" fill="#281b16"/>
+                      <circle cx="41" cy="37" r="10" fill="#ff8a3c" opacity=".25"/>
+                      <circle cx="41" cy="37" r="5" fill="#ffe2a1"/>
+                      <circle cx="41" cy="37" r="2" fill="#fff"/>
+                      <path d="M20 19L16 15M20 55L16 59" stroke="#ffb16b" stroke-width="1.5"/>
+                    </svg>
+                  </div>
+                  <b>Минный заградитель</b>
+                  <small>Оставляет мигающие мины на траектории полёта.</small>
+                  <span class="enemy-tag">Минные ловушки</span>
+                </div>
+
+                <div class="enemy-card">
+                  <div class="enemy-art">
+                    <svg viewBox="0 0 140 74" role="img" aria-label="Разделитель — зелёный корабль из двух острых крыльев">
+                      <defs>
+                        <linearGradient id="splitterWingGuide" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0" stop-color="#415e4b"/>
+                          <stop offset="1" stop-color="#0b1815"/>
+                        </linearGradient>
+                      </defs>
+                      <ellipse cx="70" cy="37" rx="48" ry="8" fill="#aaff82" opacity=".18"/>
+                      <path d="M70 36L31 8L22 24L48 34L22 50L31 66Z" fill="url(#splitterWingGuide)" stroke="#a4ed8c" stroke-width="1.5"/>
+                      <path d="M70 36L109 8L118 24L92 34L118 50L109 66Z" fill="url(#splitterWingGuide)" stroke="#a4ed8c" stroke-width="1.5"/>
+                      <path d="M45 26L65 36L45 48M95 26L75 36L95 48" fill="none" stroke="#75ba68" stroke-width="2"/>
+                      <circle cx="70" cy="37" r="6" fill="#d9ffd0"/>
+                      <circle cx="70" cy="37" r="2.5" fill="#fff"/>
+                      <path d="M31 8L22 24M109 8L118 24" stroke="#d4ffba" stroke-width="2" opacity=".75"/>
+                    </svg>
+                  </div>
+                  <b>Разделитель</b>
+                  <small>После уничтожения распадается на два быстрых осколка.</small>
+                  <span class="enemy-tag">Два осколка</span>
+                </div>
+
+                <div class="enemy-card">
+                  <div class="enemy-art">
+                    <svg viewBox="0 0 140 74" role="img" aria-label="Глушитель — фиолетовый ромбовидный аппарат с кольцами энергии">
+                      <defs>
+                        <radialGradient id="jammerCoreGuide">
+                          <stop offset="0" stop-color="#fff0ff"/>
+                          <stop offset=".35" stop-color="#c393ff"/>
+                          <stop offset="1" stop-color="#6235b8" stop-opacity="0"/>
+                        </radialGradient>
+                      </defs>
+                      <circle cx="70" cy="37" r="30" fill="none" stroke="#9d79ec" stroke-width="1.4" stroke-dasharray="14 5" opacity=".75"/>
+                      <circle cx="70" cy="37" r="24" fill="none" stroke="#c3a2ff" stroke-width="1.4" stroke-dasharray="10 6" opacity=".65"/>
+                      <circle cx="70" cy="37" r="17" fill="none" stroke="#a984f0" stroke-width="1.2" stroke-dasharray="9 5" opacity=".65"/>
+                      <path d="M70 8L111 37L70 66L29 37Z" fill="#201842" stroke="#c7a8ff" stroke-width="1.8"/>
+                      <path d="M70 17L96 37L70 57L44 37Z" fill="#483074" stroke="#9878d7" stroke-width="1"/>
+                      <circle cx="70" cy="37" r="20" fill="url(#jammerCoreGuide)"/>
+                      <circle cx="70" cy="37" r="5" fill="#fff0ff"/>
+                      <path d="M70 5V13M70 61V69M26 37H34M106 37H114" stroke="#e1caff" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <b>Глушитель</b>
+                  <small>Заряжает фиолетовый импульс, блокирующий таран.</small>
+                  <span class="enemy-tag">Импульс глушения</span>
+                </div>
+              </div>
               <ul class="rule-list">
                 <li><b>Боевые дроны</b> — встречаются с начала полёта. Стреляют одиночными красными снарядами.</li>
                 <li><b>Ракеты</b> — появляются с 11-й секунды. Сами поворачивают за светочем.</li>
@@ -392,16 +829,38 @@
                 <li><b>Разделители</b> — с 28-й секунды, шанс <b>10%</b> на каждого нового врага. После уничтожения распадаются на два быстрых осколка, летящих вверх и вниз. После раскола осколки ненадолго неуязвимы.</li>
                 <li><b>Глушители</b> — с 34-й секунды, шанс <b>10%</b> на каждого нового врага. Заряжают фиолетовый импульс: если он накрывает светоч, сгорает <b>35%</b> полной шкалы «Битвы насмерть» и на <b>1,3 секунды</b> блокируется её запуск.</li>
               </ul>
-              <p class="rule-foot">Враги появляются парами: за один запуск спавна — два врага. Вражеские снаряды можно сбить лучом или поглотить в «Битве насмерть». Вне этого режима столкновение с врагом или его снарядом отнимает сердце.</p>
+              <p class="rule-foot">Враги появляются парами: за один запуск спавна — два врага, <b>кроме времени метеоритного потока, когда пара заменяется скоплением, и боя с боссом</b>. Вражеские снаряды можно сбить лучом или поглотить в «Битве насмерть». Вне этого режима столкновение с врагом или его снарядом отнимает сердце.</p>
+            </section>
+            <section class="rule-card wide">
+              <h3>Метеоритный поток</h3>
+              <p>С <b>30-й секунды</b> полёта при каждом появлении пары врагов есть шанс <b>3%</b> вместо врагов запустить <b>скопление метеоритов</b> (если нет босса и поток уже не идёт). Без предупреждения и звука с правого края несутся крупные тёмные глыбы в течение <b>15 секунд</b>, с гарантированными проходимыми промежутками — пролетайте в ворота между ними.</p>
+              <p>Глыбы летят от правого края до левого и исчезают только от <b>плазменного луча</b>, от тарана в режиме «Битва насмерть», при столкновении (отнимает <b>одно сердце</b> и разбивает камень) или улетая за экран. <b>Пока идёт поток, новые враги не появляются, но уже летящие враги, их снаряды и мины остаются на поле</b>. Энергоны продолжают попадаться.</p>
             </section>
             <section class="rule-card wide">
               <h3>Босс: Планетойд Бессмертного</h3>
-              <p><b>Планетойд Бессмертного</b> выходит из тьмы на каждых <b>10 000 зачётных очков</b>, набранных в полёте, за энергоны и сбитых обычных врагов. На время боя обычные враги исчезают и не появляются.</p>
+              <p><b>Планетойд Бессмертного</b> выходит из тьмы на каждых <b>15 000 зачётных очков</b>, набранных в полёте, за энергоны и сбитых обычных врагов. На время боя обычные враги исчезают и не появляются.</p>
+              <div class="boss-evolution" role="img" aria-label="Эволюция босса: три узла — обычные атаки; два узла — ускоренные залпы; один узел — критическая ярость и двойные самонаводящиеся снаряды">
+                <div class="boss-phase">
+                  <span class="boss-phase-title">ФАЗА I · 3 УЗЛА</span>
+                  <div class="boss-mini"><span class="boss-mini-hull"></span><span class="boss-mini-nodes"><i></i><i></i><i></i></span></div>
+                  <span class="boss-phase-note">Обычные залпы</span>
+                </div>
+                <div class="boss-phase">
+                  <span class="boss-phase-title">ФАЗА II · 2 УЗЛА</span>
+                  <div class="boss-mini"><span class="boss-mini-hull"></span><span class="boss-mini-nodes"><i></i><i></i></span></div>
+                  <span class="boss-phase-note">Быстрее и шире атаки</span>
+                </div>
+                <div class="boss-phase">
+                  <span class="boss-phase-title">ФАЗА III · 1 УЗЕЛ</span>
+                  <div class="boss-mini"><span class="boss-mini-hull"></span><span class="boss-mini-nodes"><i></i></span></div>
+                  <span class="boss-phase-note">Ярость · двойные ракеты</span>
+                </div>
+              </div>
               <ul class="rule-list">
                 <li>У босса <b>три золотых узла по 12 HP</b> — всего 36 HP. Луч бьёт в узел на высоте светоча, а таран в «Битве насмерть» — в ближайший живой узел.</li>
-                <li>Чем меньше остаётся здоровья, тем плотнее залпы. На первых двух стадиях босс выпускает по одному фиолетовому самонаводящемуся снаряду за залп, на последней — по два. Они преследуют светоч около 6 секунд, но сбиваются лучом или «Битвой насмерть».</li>
+                <li>Босс эволюционирует после разрушения узлов. При трёх активных узлах он стреляет обычными залпами; после первого разрушенного узла ускоряет огонь и расширяет веер снарядов; после второго переходит в критическую ярость — выпускает более плотные залпы и по два фиолетовых самонаводящихся снаряда. Они преследуют светоч до уничтожения: их можно сбить лучом или обезвредить «Битвой насмерть»; также они исчезают, покинув игровое поле.</li>
                 <li>Каждое попадание по узлу даёт <b>+35 очков</b>, разрушение узла — <b>+150</b>, победа — <b>+2000</b>, одно сердце (если здоровье не полное) и шесть энергонов.</li>
-                <li>Очки за попадания, узлы и победу идут в общий результат, но <b>не приближают следующего босса</b>: для него нужно ещё 10 000 зачётных очков.</li>
+                <li>Очки за попадания, узлы и победу идут в общий результат, но <b>не приближают следующего босса</b>: для него нужно ещё 15 000 зачётных очков.</li>
               </ul>
             </section>
             <section class="rule-card wide">
@@ -474,6 +933,7 @@
   const elBoostFill = $('boostFill'), elCombo = $('combo');
   const elBoostWrap = $('boostWrap'), elBoostLabel = $('boostLabel');
   const startScreen = $('startScreen'), overScreen = $('overScreen'), pauseScreen = $('pauseScreen');
+  const introScreen = $('introScreen');
   const infoScreen = $('infoScreen'), controlsPage = $('controlsPage'), howtoPage = $('howtoPage');
   const finalScore = $('finalScore'), finalResc = $('finalResc'), bestLine = $('bestLine');
   const menuBest = $('menuBest');
@@ -485,6 +945,10 @@
   let W = 1, H = 1, DPR = 1, SC = 1;
   let last = 0;
   let helpPage = null;
+  const INTRO_DURATION_MS = 8500;
+  let introTimer = null;
+  let introDeadline = 0;
+  let introRemainingMs = INTRO_DURATION_MS;
 
   /* ============================================================
      state
@@ -497,13 +961,14 @@
     shake: 0, flash: 0, boostEnergy: 1,
     spawnCollect: 0.7, spawnEnemy: 2.2, goldenT: 15,
     dyingT: 0, scroll: 0, meteorT: 1.6,
-    earnedScore: 0, nextBossAt: 10000
+    earnedScore: 0, nextBossAt: 15000,
+    showerPhase: 'idle', showerPhaseT: 0, showerStreamT: 0, showerSpawnT: 0, showerLane: -1, showerCount: 0
   };
 
   const player = {
     x: 0, y: 0, vx: 0, vy: 0, tilt: 0,
     invuln: 0, beamT: 0, beamCd: 0, boostGlow: 0, boosting: false, r: 20,
-    beamShot: 0, jamLockT: 0
+    beamShot: 0, jamLockT: 0, beamOverdriveT: 0
   };
 
   const pointer = { x: 0, y: 0, active: false };
@@ -512,7 +977,7 @@
   const mouse = { boost: false };
 
   const collectibles = [], enemies = [], bullets = [], particles = [], floaters = [], waves = [], mines = [];
-  const stars = [], nebulae = [], planets = [], debris = [], meteors = [];
+  const stars = [], nebulae = [], planets = [], debris = [], meteors = [], meteorRocks = [];
   let skyGrad = null, vignette = null;
   const JAMMER_CHARGE_TIME = 0.85;
 
@@ -570,6 +1035,7 @@
   const sfxPing = () => { beep(1650, 0.06, 'triangle', 0.05, 1200); };
   const sfxShieldBreak = () => { beep(1120, 0.24, 'triangle', 0.08, 320); noiseBurst(0.22, 0.08, 2600); };
   const sfxGameOver = () => { beep(440, 0.4, 'sine', 0.12, 220); beep(330, 0.55, 'sine', 0.1, 110, 0.32); };
+  const sfxRockBreak = () => { noiseBurst(0.3, 0.12, 700); beep(110, 0.25, 'square', 0.075, 45); };
 
   function toggleMute() {
     muted = !muted;
@@ -1149,10 +1615,10 @@
 
   /* ============================================================
      БОСС · ПЛАНЕТОЙД БЕССМЕРТНОГО — хранитель мёртвого куба
-     Появляется на каждых 10 000 очков, набранных игроком в полёте.
+     Появляется на каждых 15 000 очков, набранных игроком в полёте.
      Награды за бой с боссом (+35, +150, +2000) в зачёт не входят.
      ============================================================ */
-  const BOSS_SCORE = 10000;
+  const BOSS_SCORE = 15000;
   const BOSS_CORE_HP = 12;
   const BOSS_CORE_NORM = [
     { nx: -0.165, ny: -0.250 },
@@ -1174,11 +1640,12 @@
     active: false, phase: 'idle', x: 0, y: 0, homeX: 0, homeY: 0, startX: 0,
     w: 0, h: 0, t: 0, enterT: 0, dieT: 0, bornT: 0,
     hp: 0, maxHp: 0, cores: [], lastHitShot: -1,
-    fireT: 0, shots: 0, muzzle: 0, stage: 0, ramT: 0,
+    fireT: 0, shots: 0, muzzle: 0, stage: 0, stageFlashT: 0, ramT: 0,
     hitFlash: 0, dieBurst: 0, art: null, pulses: [], ships: []
   };
 
   const elBossHud = $('bossHud'), elBossBar = $('bossBar'), elBossFill = $('bossBarFill'), elBossAlert = $('bossAlert');
+  const elBossStage = $('bossStage');
 
   const sfxBossAlarm = () => {
     beep(98, 1.5, 'sawtooth', 0.11, 49);
@@ -1249,32 +1716,47 @@
 
   function setBossHud(on) { if (elBossHud) elBossHud.classList.toggle('on', !!on); }
   function hideBossAlert() { if (elBossAlert) elBossAlert.classList.remove('on'); }
+  function updateBossStageLabel() {
+    if (!elBossStage) return;
+    const alive = boss.cores.reduce((n, c) => n + (c.dead ? 0 : 1), 0);
+    const labels = [
+      'ФАЗА I · 3 УЗЛА',
+      'ФАЗА II · 2 УЗЛА · ПРОБУЖДЕНИЕ',
+      'ФАЗА III · 1 УЗЕЛ · ЯРОСТЬ'
+    ];
+    const stage = clamp(boss.stage, 0, 2);
+    elBossStage.textContent = labels[stage] || ('АКТИВНЫХ УЗЛОВ: ' + alive);
+    if (elBossHud) elBossHud.dataset.stage = String(stage);
+  }
   function updateBossBar() {
     if (!elBossFill) return;
     const f = boss.maxHp > 0 ? clamp(boss.hp / boss.maxHp, 0, 1) : 0;
     elBossFill.style.transform = 'scaleX(' + f.toFixed(4) + ')';
-    if (elBossBar) elBossBar.classList.toggle('rage', boss.maxHp > 0 && boss.hp <= boss.maxHp / 3);
+    if (elBossBar) elBossBar.classList.toggle('rage', boss.maxHp > 0 && boss.stage >= 2);
   }
 
   function resetBoss() {
     boss.active = false; boss.phase = 'idle'; boss.t = 0; boss.enterT = 0; boss.dieT = 0; boss.bornT = 0;
     boss.hp = 0; boss.maxHp = 0; boss.cores = []; boss.art = null; boss.pulses = []; boss.ships = [];
-    boss.lastHitShot = -1; boss.hitFlash = 0; boss.shots = 0; boss.muzzle = 0; boss.stage = 0; boss.fireT = 0; boss.ramT = 0; boss.dieBurst = 0;
+    boss.lastHitShot = -1; boss.hitFlash = 0; boss.shots = 0; boss.muzzle = 0; boss.stage = 0; boss.stageFlashT = 0; boss.fireT = 0; boss.ramT = 0; boss.dieBurst = 0;
     hideBossAlert();
     setBossHud(false);
+    if (elBossStage) elBossStage.textContent = 'ФАЗА I · 3 УЗЛА';
+    if (elBossHud) elBossHud.dataset.stage = '0';
     if (elBossFill) elBossFill.style.transform = 'scaleX(0)';
     if (elBossBar) elBossBar.classList.remove('rage');
   }
 
   function startBoss() {
     if (boss.active || game.state !== 'playing') return;
+    resetMeteorShower();
     game.nextBossAt += BOSS_SCORE;
     boss.active = true; boss.phase = 'enter'; boss.t = 0; boss.enterT = 0; boss.dieT = 0; boss.bornT = 0;
     boss.cores = BOSS_CORE_NORM.map((n, i) => ({
       nx: n.nx, ny: n.ny, hp: BOSS_CORE_HP, maxHp: BOSS_CORE_HP, dead: false, flash: 0, x: 0, y: 0, r: 20, phase: i * 2.1
     }));
     boss.maxHp = BOSS_CORE_HP * boss.cores.length; boss.hp = boss.maxHp;
-    boss.lastHitShot = player.beamShot; boss.fireT = 0; boss.shots = 0; boss.muzzle = 0; boss.stage = 0; boss.ramT = 0;
+    boss.lastHitShot = player.beamShot; boss.fireT = 0; boss.shots = 0; boss.muzzle = 0; boss.stage = 0; boss.stageFlashT = 0; boss.ramT = 0;
     boss.hitFlash = 0; boss.dieBurst = 0;
     boss.art = null; boss.pulses = []; boss.ships = BOSS_SHIP_DEFS.map(d => Object.assign({}, d));
     layoutBoss();
@@ -1290,6 +1772,7 @@
     for (let i = waves.length - 1; i >= 0; i--) if (waves[i].jam) waves.splice(i, 1);
     waves.push({ x: player.x, y: player.y, r: 10, max: Math.max(W, H) * 1.05, t: 0, life: 0.85, color: 'rgba(255,225,160,0.8)' });
     setBossHud(true);
+    updateBossStageLabel();
     updateBossBar();
     if (elBossAlert) elBossAlert.classList.add('on');
     game.shake = Math.max(game.shake, 8);
@@ -1300,18 +1783,59 @@
   /* ---------- бой ---------- */
   function activeBossCores() { return boss.cores.filter(c => !c.dead); }
 
+  function evolveBossAfterCoreBreak() {
+    const destroyed = boss.cores.reduce((n, c) => n + (c.dead ? 1 : 0), 0);
+    const nextStage = clamp(destroyed, 0, 2);
+    if (nextStage <= boss.stage) return;
+
+    boss.stage = nextStage;
+    boss.stageFlashT = 2.1;
+    // После разрушения узла босс быстрее готовит следующий, более опасный залп,
+    // но не стреляет мгновенно в тот же кадр.
+    boss.fireT = Math.min(boss.fireT, nextStage === 1 ? 0.82 : 0.68);
+    boss.shots = 0;
+    updateBossStageLabel();
+    updateBossBar();
+
+    const cx = boss.x - boss.w * 0.22;
+    const cy = boss.y;
+    burst(cx, cy, nextStage === 1 ? 34 : 52, nextStage === 1 ? '#ffb35e' : '#ff684f', 390, 0.85, 4.1);
+    burst(cx, cy, 22, '#fff0c8', 290, 0.55, 3.2);
+    waves.push({ x: cx, y: cy, r: 12, max: boss.w * (nextStage === 1 ? 0.72 : 0.95), t: 0, life: 0.72, color: nextStage === 1 ? 'rgba(255,170,85,0.82)' : 'rgba(255,85,55,0.88)' });
+    game.shake = Math.max(game.shake, nextStage === 1 ? 14 : 21);
+    game.flash = Math.max(game.flash, nextStage === 1 ? 0.20 : 0.32);
+
+    const message = nextStage === 1 ? 'ЭВОЛЮЦИЯ БОССА · ФАЗА II' : 'КРИТИЧЕСКАЯ ЯРОСТЬ · ФАЗА III';
+    const sub = nextStage === 1 ? 'ЗАЛПЫ УСКОРЕНЫ' : 'ДВА САМОНАВОДЯЩИХСЯ СНАРЯДА';
+    floaters.push({ x: clamp(boss.x - boss.w * 0.18, 180, W - 180), y: Math.max(78, boss.y - boss.h * 0.40), text: message, color: nextStage === 1 ? '#ffc47a' : '#ff8875', life: 2.0, max: 2.0, size: Math.min(22, W * 0.026) });
+    floaters.push({ x: clamp(boss.x - boss.w * 0.18, 180, W - 180), y: Math.max(104, boss.y - boss.h * 0.34), text: sub, color: '#fff0d6', life: 1.65, max: 1.65, size: Math.min(15, W * 0.019) });
+
+    if (nextStage === 1) {
+      beep(230, 0.42, 'sawtooth', 0.09, 470);
+      beep(520, 0.24, 'triangle', 0.055, 760, 0.12);
+    } else {
+      beep(170, 0.62, 'sawtooth', 0.12, 72);
+      beep(660, 0.35, 'square', 0.055, 990, 0.08);
+      noiseBurst(0.42, 0.13, 1700);
+    }
+  }
+
   function bossFire() {
     const alive = activeBossCores();
     if (!alive.length) { boss.fireT = 0.3; return; }
     const src = alive[boss.muzzle % alive.length];
     boss.muzzle++; boss.shots++;
     const stage = boss.stage;
-    const speed = [212, 242, 272][stage] * (0.92 + 0.10 * SC);
+    const speed = [212, 242, 270][stage] * (0.92 + 0.10 * SC);
     const aim = Math.atan2(player.y - src.y, player.x - src.x);
     let fan;
-    if (stage === 0) fan = (boss.shots % 3 === 0) ? [-0.15, 0, 0.15] : [0];
-    else if (stage === 1) fan = (boss.shots % 3 === 0) ? [-0.34, -0.17, 0, 0.17, 0.34] : [-0.15, 0, 0.15];
-    else fan = (boss.shots % 4 === 0) ? [-0.56, -0.37, -0.19, 0, 0.19, 0.37, 0.56] : [-0.34, -0.17, 0, 0.17, 0.34];
+    if (stage === 0) {
+      fan = (boss.shots % 3 === 0) ? [-0.15, 0, 0.15] : [0];
+    } else if (stage === 1) {
+      fan = (boss.shots % 2 === 0) ? [-0.34, -0.17, 0, 0.17, 0.34] : [-0.15, 0, 0.15];
+    } else {
+      fan = (boss.shots % 2 === 0) ? [-0.56, -0.37, -0.19, 0, 0.19, 0.37, 0.56] : [-0.34, -0.17, 0, 0.17, 0.34];
+    }
     const mx = src.x - src.r * 0.6, my = src.y;
     for (const off of fan) {
       const a = aim + off;
@@ -1320,15 +1844,17 @@
     }
     // Самонаводящиеся снаряды: один с первых стадий, два — в ярости.
     const seekerCount = stage === 2 ? 2 : 1;
-    const seekerSpeed = [172, 190, 208][stage] * (0.92 + 0.10 * SC);
-    const seekerTurn = [1.55, 1.8, 2.05][stage];
+    const seekerSpeed = [172, 190, 214][stage] * (0.92 + 0.10 * SC);
+    const seekerTurn = [1.55, 1.8, 2.1][stage];
     const seekerOffsets = seekerCount === 2 ? [-0.9, 0.9] : [boss.shots % 2 ? -0.9 : 0.9];
     for (const off of seekerOffsets) {
       const a = aim + off;
       bullets.push({
         x: mx + Math.cos(a) * src.r * 0.4, y: my + Math.sin(a) * src.r * 0.4,
         vx: Math.cos(a) * seekerSpeed, vy: Math.sin(a) * seekerSpeed,
-        r: 7.5 * SC, life: 6.2, boss: true, homing: true, stage: stage,
+        // Самонаводящийся снаряд не имеет таймера жизни:
+        // он остаётся в бою, пока его не собьют или он не покинет игровую область.
+        r: 7.5 * SC, boss: true, homing: true, stage: stage,
         speed: seekerSpeed, turnRate: seekerTurn, seed: Math.random() * TAU
       });
     }
@@ -1340,7 +1866,7 @@
     game.shake = Math.max(game.shake, 3 + stage);
     beep(210 + stage * 40, 0.22, 'sawtooth', 0.09, 80);
     noiseBurst(0.22, 0.08, 1200);
-    boss.fireT = [1.55, 1.25, 1.0][stage] * rnd(0.94, 1.06);
+    boss.fireT = [1.55, 1.18, 0.88][stage] * rnd(0.94, 1.06);
   }
 
   function hitBossWithBeam(forcedTarget, damage = 1) {
@@ -1381,6 +1907,7 @@
         game.shake = Math.max(game.shake, 20);
         game.flash = Math.max(game.flash, 0.35);
         sfxCoreBreak();
+        evolveBossAfterCoreBreak();
       }
       updateBossBar();
       if (boss.hp <= 0) beginBossDefeat();
@@ -1434,10 +1961,10 @@
     floaters.push({ x: W * 0.5, y: H * 0.3, text: 'ПЛАНЕТОЙД БЕССМЕРТНОГО', color: '#ffe9b0', life: 2.4, max: 2.4, size: Math.min(30, W * 0.034) });
     floaters.push({ x: W * 0.5, y: H * 0.3 + Math.min(42, W * 0.058), text: 'ПОВЕРЖЕН!', color: '#ffe9b0', life: 2.4, max: 2.4, size: Math.min(42, W * 0.058) });
     floaters.push({ x: W * 0.5, y: H * 0.3 + Math.min(42, W * 0.058) + Math.min(40, W * 0.055), text: '+2000 очков', color: '#ffd27a', life: 2.4, max: 2.4, size: Math.min(26, W * 0.05) });
-    // награда: стая энергонов
+    // Награда босса: шесть энергонов разных типов.
     for (let i = 0; i < 6; i++) {
       const y = rnd(H * 0.12, H * 0.62);
-      collectibles.push({ x: W + 70 + i * 85, y: y, baseY: y, r: 22 * SC, phase: rnd(0, TAU), bob: rnd(8, 18) });
+      spawnCollectible(false, W + 70 + i * 85, y);
     }
     sfxRescue();
     beep(784, 0.28, 'triangle', 0.08, 1046, 0.18);
@@ -1471,8 +1998,9 @@
     } else if (boss.phase === 'fight') {
       boss.bornT += dt;
       if (boss.ramT > 0) boss.ramT = Math.max(0, boss.ramT - dt);
-      boss.x = boss.homeX + Math.sin(boss.t * 0.62) * boss.w * 0.007;
-      boss.y = boss.homeY + Math.sin(boss.t * 0.95) * H * 0.010;
+      const evolutionK = boss.stage;
+      boss.x = boss.homeX + Math.sin(boss.t * (0.62 + evolutionK * 0.08)) * boss.w * (0.007 + evolutionK * 0.0015);
+      boss.y = boss.homeY + Math.sin(boss.t * (0.95 + evolutionK * 0.12)) * H * (0.010 + evolutionK * 0.003);
       // игрок не может залететь внутрь планетойда бессмертного
       const limit = boss.homeX - boss.w / 2 - 34 * SC;
       if (player.x > limit) {
@@ -1484,8 +2012,10 @@
         hitBossWithBeam();
       }
       if (boss.phase === 'fight') {
-        const frac = boss.hp / boss.maxHp;
-        boss.stage = frac > 0.67 ? 0 : frac > 0.34 ? 1 : 2;
+        // Стадия зависит только от числа разрушенных узлов, а не от общего HP.
+        const destroyed = boss.cores.reduce((n, c) => n + (c.dead ? 1 : 0), 0);
+        if (Math.min(2, destroyed) > boss.stage) evolveBossAfterCoreBreak();
+        boss.stageFlashT = Math.max(0, boss.stageFlashT - dt);
         for (const c of boss.cores) if (c.flash > 0) c.flash = Math.max(0, c.flash - dt * 3.2);
         boss.fireT -= dt;
         if (boss.fireT <= 0) bossFire();
@@ -1705,7 +2235,7 @@
     ctx.translate(-bw * 0.06, 0);
     ctx.scale(1, (bh / bw) * 1.12);
     const pulse = 0.5 + 0.5 * Math.sin(t * 1.7);
-    let auraA = 0.11 + pulse * 0.035;
+    let auraA = 0.11 + pulse * 0.035 + boss.stage * 0.035 + (boss.stageFlashT > 0 ? boss.stageFlashT * 0.035 : 0);
     if (boss.phase === 'enter') auraA *= clamp((boss.enterT / BOSS_ENTRY_TIME - 0.1) / 0.5, 0, 1);
     if (boss.phase === 'dying') auraA = 0.09 + Math.random() * 0.12;
     if (auraA > 0.004) {
@@ -1720,6 +2250,7 @@
     // пульсирующее свечение энергетических жил
     let glowA = 0.80 + 0.17 * Math.sin(t * 2.1) + 0.09 * Math.sin(t * 5.7) * Math.sin(t * 1.3);
     if (boss.phase === 'fight') glowA += clamp(1 - boss.fireT / 0.55, 0, 1) * 0.20;
+    glowA += boss.stage * 0.08 + (boss.stageFlashT > 0 ? boss.stageFlashT * 0.08 : 0);
     glowA += boss.hitFlash * 0.32;
     if (boss.phase === 'enter') glowA *= clamp((boss.enterT / BOSS_ENTRY_TIME - 0.12) / 0.42, 0, 1);
     if (boss.phase === 'dying') glowA = 0.45 + Math.random() * 0.72 + (1 - clamp(boss.dieT / BOSS_DYING_TIME, 0, 1)) * 0.2;
@@ -2106,6 +2637,18 @@
     ctx.save();
     ctx.translate(p.x, p.y);
 
+    // Голубой ореол показывает активное усиление плазменного луча.
+    if (p.beamOverdriveT > 0) {
+      const aura = 0.45 + 0.25 * Math.sin(t * 12);
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = aura;
+      ctx.strokeStyle = '#78efff';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(0, 0, R * (1.32 + Math.sin(t * 8) * 0.035), 0, TAU); ctx.stroke();
+      ctx.restore();
+    }
+
     // motion trail
     if (sp > 170) {
       ctx.save();
@@ -2429,12 +2972,21 @@
     if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.4; ctx.stroke(); }
   }
 
+  const COLLECTIBLE_PALETTES = {
+    standard: { glow: 'rgba(255,245,190,0.85)', mid: 'rgba(255,205,80,0.30)', edge: 'rgba(255,160,20,0)', ring: '#ffdc6e', core: '#ffe58a', line: '#ff9f1a' },
+    overdrive: { glow: 'rgba(205,250,255,0.90)', mid: 'rgba(65,220,255,0.38)', edge: 'rgba(30,150,255,0)', ring: '#75edff', core: '#a9f7ff', line: '#20bde8' },
+    charge: { glow: 'rgba(245,225,255,0.92)', mid: 'rgba(175,105,255,0.42)', edge: 'rgba(115,55,230,0)', ring: '#d3a6ff', core: '#c59aff', line: '#874de0' },
+    heart: { glow: 'rgba(255,225,235,0.92)', mid: 'rgba(255,85,125,0.40)', edge: 'rgba(200,20,65,0)', ring: '#ff8ba6', core: '#ff7897', line: '#d92e62' },
+    aegis: { glow: 'rgba(255,255,255,0.95)', mid: 'rgba(160,230,255,0.42)', edge: 'rgba(70,170,255,0)', ring: '#d7f6ff', core: '#f4ffff', line: '#71c9ef' }
+  };
+
   function drawCollectible(c) {
+    const type = c.type || (c.golden ? 'golden' : 'standard');
     const pulse = 0.5 + 0.5 * Math.sin(game.time * 5 + c.phase);
     ctx.save();
     ctx.translate(c.x, c.y);
 
-    if (c.golden) {
+    if (type === 'golden') {
       ctx.globalCompositeOperation = 'lighter';
       const halo = ctx.createRadialGradient(0, 0, 2, 0, 0, 64);
       halo.addColorStop(0, 'rgba(255,252,225,0.95)');
@@ -2461,7 +3013,6 @@
       ctx.strokeStyle = 'rgba(255,232,130,' + (0.5 + 0.4 * pulse).toFixed(3) + ')';
       ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.arc(0, 0, 27, 0, TAU); ctx.stroke();
-
       ctx.save();
       ctx.rotate(-game.time * 0.7 + c.phase);
       drawStar(0, 0, 8, 24 + pulse * 2, 10, '#ffd23f', '#fff0a0');
@@ -2471,22 +3022,27 @@
       return;
     }
 
+    const palette = COLLECTIBLE_PALETTES[type] || COLLECTIBLE_PALETTES.standard;
+
     ctx.globalCompositeOperation = 'lighter';
-    const g = ctx.createRadialGradient(0, 0, 2, 0, 0, 40);
-    g.addColorStop(0, 'rgba(255,245,190,0.85)');
-    g.addColorStop(0.35, 'rgba(255,205,80,0.30)');
-    g.addColorStop(1, 'rgba(255,160,20,0)');
+    const g = ctx.createRadialGradient(0, 0, 2, 0, 0, 42);
+    g.addColorStop(0, palette.glow);
+    g.addColorStop(0.35, palette.mid);
+    g.addColorStop(1, palette.edge);
     ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(0, 0, 40, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, 0, 42, 0, TAU); ctx.fill();
     ctx.globalCompositeOperation = 'source-over';
 
-    ctx.strokeStyle = 'rgba(255,220,110,' + (0.45 + 0.4 * pulse).toFixed(3) + ')';
+    ctx.strokeStyle = palette.ring;
+    ctx.globalAlpha = 0.55 + 0.4 * pulse;
     ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(0, 0, 19, 0, TAU); ctx.stroke();
+    ctx.globalAlpha = 1;
 
     ctx.save();
     ctx.rotate(game.time * 1.2 + c.phase);
-    ctx.strokeStyle = 'rgba(255,240,170,0.55)';
+    ctx.strokeStyle = palette.ring;
+    ctx.globalAlpha = 0.62;
     ctx.lineWidth = 2;
     for (let i = 0; i < 4; i++) {
       const a = (i / 4) * TAU;
@@ -2497,7 +3053,35 @@
     }
     ctx.restore();
 
-    drawStar(0, 0, 5, 12 + pulse * 1.5, 5.2, '#ffe58a', '#ff9f1a');
+    ctx.fillStyle = palette.core;
+    ctx.strokeStyle = palette.line;
+    ctx.lineWidth = 1.6;
+    if (type === 'heart') {
+      ctx.beginPath();
+      ctx.moveTo(0, 13);
+      ctx.bezierCurveTo(-4, 9, -15, 2, -13, -6);
+      ctx.bezierCurveTo(-12, -14, -2, -15, 0, -7);
+      ctx.bezierCurveTo(3, -15, 13, -14, 13, -6);
+      ctx.bezierCurveTo(15, 2, 4, 9, 0, 13);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (type === 'aegis') {
+      ctx.beginPath();
+      ctx.moveTo(0, -14); ctx.lineTo(12, -8); ctx.lineTo(10, 5);
+      ctx.lineTo(0, 14); ctx.lineTo(-10, 5); ctx.lineTo(-12, -8);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(-5, 0); ctx.lineTo(-1, 5); ctx.lineTo(6, -5); ctx.stroke();
+    } else if (type === 'overdrive') {
+      ctx.beginPath();
+      ctx.moveTo(2, -15); ctx.lineTo(-9, 1); ctx.lineTo(-1, 1);
+      ctx.lineTo(-4, 14); ctx.lineTo(10, -4); ctx.lineTo(2, -4);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (type === 'charge') {
+      drawStar(0, 0, 6, 14 + pulse, 6.2, palette.core, palette.line);
+    } else {
+      drawStar(0, 0, 5, 12 + pulse * 1.5, 5.2, palette.core, palette.line);
+    }
     ctx.restore();
   }
 
@@ -2564,164 +3148,310 @@
       ctx.fillStyle = cg;
       ctx.beginPath(); ctx.arc(0, 0, e.r * 0.7, 0, TAU); ctx.fill();
     } else if (e.type === 'cruiser') {
+      // Более правдоподобный тяжёлый крейсер: острый нос, бронепалуба,
+      // надстройка, башни, иллюминаторы и отдельные двигательные гондолы.
+      // Габариты остаются в пределах прежнего e.r — физику и баланс не меняем.
       const R = e.r, t = game.time;
+      const pulse = 0.5 + 0.5 * Math.sin(t * 3.1 + (e.phase || 0));
       ctx.save();
       ctx.rotate(e.rot || 0);
 
-      // багровое сияние вокруг корпуса
-      const aura = ctx.createRadialGradient(0, 0, R * 0.35, 0, 0, R * 1.2);
-      aura.addColorStop(0, 'rgba(255,92,60,0.18)');
-      aura.addColorStop(0.68, 'rgba(255,75,50,0.09)');
-      aura.addColorStop(1, 'rgba(255,60,40,0)');
+      // Мягкое свечение корпуса — заметно слабее прежнего красного ореола.
+      const aura = ctx.createRadialGradient(0, 0, R * 0.25, 0, 0, R * 1.18);
+      aura.addColorStop(0, 'rgba(95,130,190,0.12)');
+      aura.addColorStop(0.62, 'rgba(90,115,165,0.08)');
+      aura.addColorStop(1, 'rgba(55,80,130,0)');
       ctx.fillStyle = aura;
-      ctx.beginPath(); ctx.arc(0, 0, R * 1.2, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.arc(0, 0, R * 1.18, 0, TAU); ctx.fill();
 
-      // три дюзы
+      // Три сопла с отдельными корпусами и пульсирующим выхлопом.
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       for (let i = -1; i <= 1; i++) {
-        const ey = i * R * 0.27;
-        const len = R * (0.22 + 0.07 * Math.sin(t * 16 + i * 1.4));
-        const af = ctx.createLinearGradient(R * 0.68, 0, R * 0.98 + len, 0);
-        af.addColorStop(0, 'rgba(255,225,155,0.9)');
-        af.addColorStop(0.35, 'rgba(255,120,60,0.62)');
-        af.addColorStop(1, 'rgba(255,60,30,0)');
-        ctx.fillStyle = af;
+        const ey = i * R * 0.245;
+        const len = R * (0.19 + 0.055 * Math.sin(t * 14 + i * 1.5));
+        ctx.fillStyle = '#111a2b';
+        ctx.strokeStyle = 'rgba(117,155,205,0.62)';
+        ctx.lineWidth = Math.max(1.2, R * 0.018);
         ctx.beginPath();
-        ctx.moveTo(R * 0.68, ey - R * 0.055);
-        ctx.lineTo(R * 0.98 + len, ey);
-        ctx.lineTo(R * 0.68, ey + R * 0.055);
+        const ex = R * 0.68, ey0 = ey - R * 0.085;
+        const ew = R * 0.30, eh = R * 0.17, er = R * 0.045;
+        ctx.moveTo(ex + er, ey0);
+        ctx.lineTo(ex + ew - er, ey0);
+        ctx.quadraticCurveTo(ex + ew, ey0, ex + ew, ey0 + er);
+        ctx.lineTo(ex + ew, ey0 + eh - er);
+        ctx.quadraticCurveTo(ex + ew, ey0 + eh, ex + ew - er, ey0 + eh);
+        ctx.lineTo(ex + er, ey0 + eh);
+        ctx.quadraticCurveTo(ex, ey0 + eh, ex, ey0 + eh - er);
+        ctx.lineTo(ex, ey0 + er);
+        ctx.quadraticCurveTo(ex, ey0, ex + er, ey0);
         ctx.closePath();
-        ctx.fill();
+        ctx.fill(); ctx.stroke();
+
+        const flame = ctx.createLinearGradient(R * 0.88, ey, R * 0.99 + len, ey);
+        flame.addColorStop(0, 'rgba(255,235,185,0.95)');
+        flame.addColorStop(0.28, 'rgba(110,205,255,0.78)');
+        flame.addColorStop(1, 'rgba(65,130,255,0)');
+        ctx.fillStyle = flame;
+        ctx.beginPath();
+        ctx.moveTo(R * 0.88, ey - R * 0.045);
+        ctx.quadraticCurveTo(R * 0.99 + len * 0.4, ey - R * 0.025, R * 0.99 + len, ey);
+        ctx.quadraticCurveTo(R * 0.99 + len * 0.4, ey + R * 0.025, R * 0.88, ey + R * 0.045);
+        ctx.closePath(); ctx.fill();
       }
       ctx.restore();
 
-      const hullPts = [
-        [-1.00, 0.00], [-0.64, -0.31], [-0.27, -0.43], [-0.16, -0.78],
-        [0.27, -0.95], [0.20, -0.54], [0.60, -0.69], [0.98, -0.42],
-        [0.80, -0.17], [0.80, 0.17], [0.98, 0.42], [0.60, 0.69],
-        [0.20, 0.54], [0.27, 0.95], [-0.16, 0.78], [-0.27, 0.43],
-        [-0.64, 0.31]
-      ];
+      // Силуэт: острый нос направлен влево, широкие кормовые стабилизаторы — вправо.
       const traceHull = () => {
         ctx.beginPath();
-        ctx.moveTo(hullPts[0][0] * R, hullPts[0][1] * R);
-        for (let i = 1; i < hullPts.length; i++) ctx.lineTo(hullPts[i][0] * R, hullPts[i][1] * R);
+        ctx.moveTo(-R * 1.075, 0);
+        ctx.bezierCurveTo(-R * 0.94, -R * 0.14, -R * 0.84, -R * 0.25, -R * 0.62, -R * 0.30);
+        ctx.lineTo(-R * 0.34, -R * 0.37);
+        ctx.lineTo(-R * 0.12, -R * 0.67);
+        ctx.quadraticCurveTo(R * 0.00, -R * 0.82, R * 0.18, -R * 0.74);
+        ctx.lineTo(R * 0.69, -R * 0.54);
+        ctx.quadraticCurveTo(R * 0.91, -R * 0.45, R * 0.99, -R * 0.23);
+        ctx.lineTo(R * 1.00, R * 0.23);
+        ctx.quadraticCurveTo(R * 0.91, R * 0.45, R * 0.69, R * 0.54);
+        ctx.lineTo(R * 0.18, R * 0.74);
+        ctx.quadraticCurveTo(R * 0.00, R * 0.82, -R * 0.12, R * 0.67);
+        ctx.lineTo(-R * 0.34, R * 0.37);
+        ctx.lineTo(-R * 0.62, R * 0.30);
+        ctx.bezierCurveTo(-R * 0.84, R * 0.25, -R * 0.94, R * 0.14, -R * 1.075, 0);
         ctx.closePath();
       };
 
+      // Тень/нижняя броня создаёт визуальный объём без изменения коллизии.
+      ctx.save();
+      ctx.translate(R * 0.015, R * 0.035);
       traceHull();
-      const hullGrad = ctx.createLinearGradient(0, -R, 0, R);
-      hullGrad.addColorStop(0, '#303b5b');
-      hullGrad.addColorStop(0.5, '#141c30');
-      hullGrad.addColorStop(1, '#080b15');
+      ctx.fillStyle = 'rgba(2,5,12,0.72)';
+      ctx.fill();
+      ctx.restore();
+
+      traceHull();
+      const hullGrad = ctx.createLinearGradient(0, -R * 0.82, 0, R * 0.82);
+      hullGrad.addColorStop(0, '#65718a');
+      hullGrad.addColorStop(0.18, '#35445f');
+      hullGrad.addColorStop(0.50, '#202d43');
+      hullGrad.addColorStop(0.82, '#121c30');
+      hullGrad.addColorStop(1, '#080d19');
       ctx.fillStyle = hullGrad;
       ctx.fill();
       ctx.lineJoin = 'round';
-      ctx.strokeStyle = 'rgba(255,112,82,0.55)';
-      ctx.lineWidth = Math.max(1.5, R * 0.024);
+      ctx.strokeStyle = 'rgba(156,185,222,0.76)';
+      ctx.lineWidth = Math.max(1.6, R * 0.022);
       ctx.stroke();
 
-      ctx.save();
-      ctx.scale(0.84, 0.84);
-      traceHull();
-      ctx.strokeStyle = 'rgba(124,158,225,0.2)';
-      ctx.lineWidth = Math.max(1, R * 0.018);
-      ctx.stroke();
-      ctx.restore();
-
-      // центральная бронепалуба
-      const spine = ctx.createLinearGradient(-R, 0, R, 0);
-      spine.addColorStop(0, 'rgba(255,180,120,0.2)');
-      spine.addColorStop(0.42, 'rgba(96,122,178,0.18)');
-      spine.addColorStop(1, 'rgba(20,30,56,0.1)');
-      ctx.fillStyle = spine;
+      // Кромка носа и силовые рёбра вдоль корпуса.
+      ctx.strokeStyle = 'rgba(205,220,238,0.38)';
+      ctx.lineWidth = Math.max(1, R * 0.014);
       ctx.beginPath();
-      ctx.moveTo(-R * 0.88, 0);
-      ctx.lineTo(-R * 0.46, -R * 0.17);
-      ctx.lineTo(R * 0.70, -R * 0.15);
-      ctx.lineTo(R * 0.78, 0);
-      ctx.lineTo(R * 0.70, R * 0.15);
-      ctx.lineTo(-R * 0.46, R * 0.17);
-      ctx.closePath();
-      ctx.fill();
+      ctx.moveTo(-R * 1.02, 0);
+      ctx.lineTo(-R * 0.62, -R * 0.20);
+      ctx.lineTo(-R * 0.22, -R * 0.27);
+      ctx.lineTo(R * 0.65, -R * 0.43);
+      ctx.moveTo(-R * 1.02, 0);
+      ctx.lineTo(-R * 0.62, R * 0.20);
+      ctx.lineTo(-R * 0.22, R * 0.27);
+      ctx.lineTo(R * 0.65, R * 0.43);
+      ctx.stroke();
 
-      // бронешвы на крыльях
-      ctx.strokeStyle = 'rgba(154,183,240,0.2)';
-      ctx.lineWidth = Math.max(1, R * 0.018);
+      // Боковые бронепанели с разной яркостью верхнего и нижнего борта.
       for (const s of [-1, 1]) {
+        const panel = ctx.createLinearGradient(0, s * R * 0.28, 0, s * R * 0.64);
+        panel.addColorStop(0, 'rgba(116,142,177,0.42)');
+        panel.addColorStop(1, 'rgba(18,30,49,0.82)');
+        ctx.fillStyle = panel;
         ctx.beginPath();
-        ctx.moveTo(R * 0.02, s * R * 0.49);
-        ctx.lineTo(R * 0.33, s * R * 0.58);
-        ctx.lineTo(R * 0.61, s * R * 0.72);
+        ctx.moveTo(-R * 0.48, s * R * 0.31);
+        ctx.lineTo(-R * 0.18, s * R * 0.39);
+        ctx.lineTo(R * 0.42, s * R * 0.59);
+        ctx.lineTo(R * 0.68, s * R * 0.49);
+        ctx.lineTo(R * 0.24, s * R * 0.32);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(176,197,225,0.27)';
+        ctx.lineWidth = Math.max(1, R * 0.012);
         ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(-R * 0.25, s * R * 0.43);
-        ctx.lineTo(-R * 0.12, s * R * 0.78);
-        ctx.stroke();
+
+        // Сервисные люки и тонкие стыки плит.
+        ctx.strokeStyle = 'rgba(9,15,28,0.72)';
+        ctx.lineWidth = Math.max(1, R * 0.012);
+        for (let j = 0; j < 3; j++) {
+          const x = -R * 0.28 + j * R * 0.25;
+          ctx.beginPath();
+          ctx.moveTo(x, s * R * (0.39 + j * 0.025));
+          ctx.lineTo(x + R * 0.13, s * R * (0.47 + j * 0.035));
+          ctx.stroke();
+        }
+        ctx.fillStyle = 'rgba(255,179,105,0.82)';
+        ctx.beginPath(); ctx.arc(R * 0.52, s * R * 0.46, R * 0.018, 0, TAU); ctx.fill();
       }
 
-      // орудийные башни по бортам
+      // Центральная бронепалуба и приподнятая командная надстройка.
+      const deck = ctx.createLinearGradient(0, -R * 0.30, 0, R * 0.30);
+      deck.addColorStop(0, '#53627d');
+      deck.addColorStop(0.45, '#293951');
+      deck.addColorStop(1, '#111d31');
+      ctx.fillStyle = deck;
+      ctx.beginPath();
+      ctx.moveTo(-R * 0.84, 0);
+      ctx.lineTo(-R * 0.57, -R * 0.16);
+      ctx.lineTo(R * 0.55, -R * 0.19);
+      ctx.quadraticCurveTo(R * 0.78, 0, R * 0.55, R * 0.19);
+      ctx.lineTo(-R * 0.57, R * 0.16);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(177,199,230,0.36)';
+      ctx.lineWidth = Math.max(1.2, R * 0.016); ctx.stroke();
+
+      // Броневой мостик, обзорные окна и сенсорная антенна.
+      ctx.fillStyle = '#111d30';
+      ctx.strokeStyle = 'rgba(167,195,229,0.55)';
+      ctx.lineWidth = Math.max(1.2, R * 0.018);
+      ctx.beginPath();
+      ctx.moveTo(-R * 0.24, -R * 0.14);
+      ctx.lineTo(R * 0.28, -R * 0.17);
+      ctx.lineTo(R * 0.43, -R * 0.08);
+      ctx.lineTo(R * 0.43, R * 0.08);
+      ctx.lineTo(R * 0.28, R * 0.17);
+      ctx.lineTo(-R * 0.24, R * 0.14);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      const glass = ctx.createLinearGradient(0, -R * 0.12, 0, R * 0.12);
+      glass.addColorStop(0, '#b8eaff');
+      glass.addColorStop(0.35, '#4c91ba');
+      glass.addColorStop(1, '#17314c');
+      ctx.fillStyle = glass;
+      ctx.beginPath();
+      ctx.moveTo(-R * 0.12, -R * 0.075);
+      ctx.lineTo(R * 0.25, -R * 0.095);
+      ctx.lineTo(R * 0.34, 0);
+      ctx.lineTo(R * 0.25, R * 0.095);
+      ctx.lineTo(-R * 0.12, R * 0.075);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(215,244,255,0.65)';
+      ctx.lineWidth = Math.max(1, R * 0.012); ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(171,201,232,0.62)';
+      ctx.lineWidth = Math.max(1, R * 0.014);
+      ctx.beginPath();
+      ctx.moveTo(R * 0.08, -R * 0.15); ctx.lineTo(R * 0.12, -R * 0.28);
+      ctx.moveTo(R * 0.08, R * 0.15); ctx.lineTo(R * 0.12, R * 0.28);
+      ctx.stroke();
+      ctx.fillStyle = '#7ce5ff';
+      ctx.beginPath(); ctx.arc(R * 0.12, -R * 0.29, R * 0.025, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.arc(R * 0.12, R * 0.29, R * 0.025, 0, TAU); ctx.fill();
+
+      // Четыре вращающиеся орудийные башни, стволы направлены к носу.
       for (const s of [-1, 1]) {
-        const tx = R * 0.29, ty = s * R * 0.56;
-        ctx.fillStyle = '#0b1122';
-        ctx.strokeStyle = 'rgba(255,140,95,0.5)';
-        ctx.lineWidth = Math.max(1, R * 0.018);
-        ctx.beginPath(); ctx.arc(tx, ty, R * 0.145, 0, TAU); ctx.fill(); ctx.stroke();
-        ctx.strokeStyle = '#64769a';
-        ctx.lineWidth = R * 0.06;
-        ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(tx - R * 0.02, ty); ctx.lineTo(tx - R * 0.42, ty); ctx.stroke();
-        ctx.fillStyle = 'rgba(255,190,110,0.9)';
-        ctx.beginPath(); ctx.arc(tx, ty, R * 0.055, 0, TAU); ctx.fill();
+        for (const x of [-R * 0.36, R * 0.36]) {
+          const tx = x, ty = s * R * 0.39;
+          ctx.fillStyle = 'rgba(4,9,18,0.62)';
+          ctx.beginPath(); ctx.ellipse(tx + R * 0.025, ty + R * 0.025, R * 0.145, R * 0.105, 0, 0, TAU); ctx.fill();
+          ctx.fillStyle = '#263750';
+          ctx.strokeStyle = 'rgba(178,199,228,0.68)';
+          ctx.lineWidth = Math.max(1, R * 0.016);
+          ctx.beginPath(); ctx.ellipse(tx, ty, R * 0.14, R * 0.10, 0, 0, TAU); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = '#8498b6';
+          ctx.lineWidth = Math.max(2, R * 0.037);
+          ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(tx - R * 0.035, ty); ctx.lineTo(tx - R * 0.205, ty); ctx.stroke();
+          ctx.strokeStyle = 'rgba(220,232,246,0.56)';
+          ctx.lineWidth = Math.max(1, R * 0.012);
+          ctx.beginPath(); ctx.moveTo(tx - R * 0.04, ty - R * 0.045); ctx.lineTo(tx - R * 0.19, ty - R * 0.045); ctx.stroke();
+          ctx.fillStyle = '#ffbd79';
+          ctx.beginPath(); ctx.arc(tx + R * 0.025, ty, R * 0.027, 0, TAU); ctx.fill();
+        }
+      }
+      ctx.lineCap = 'butt';
+
+      // Ряд тёплых иллюминаторов и навигационные огни по бортам.
+      for (const s of [-1, 1]) {
+        for (let i = 0; i < 6; i++) {
+          const x = -R * 0.52 + i * R * 0.18;
+          const y = s * (R * (0.225 + 0.018 * Math.sin(i * 0.8)));
+          ctx.fillStyle = i % 2 ? 'rgba(255,192,125,0.82)' : 'rgba(145,218,255,0.78)';
+          ctx.beginPath(); ctx.ellipse(x, y, R * 0.018, R * 0.010, 0, 0, TAU); ctx.fill();
+        }
       }
 
-      // реактор в центре
-      const coreX = -R * 0.08;
-      const coreGrad = ctx.createRadialGradient(coreX, 0, 1, coreX, 0, R * 0.33);
-      coreGrad.addColorStop(0, '#fff6d8');
-      coreGrad.addColorStop(0.25, '#ffc26b');
-      coreGrad.addColorStop(0.55, '#ff5a3d');
-      coreGrad.addColorStop(1, 'rgba(255,60,40,0)');
-      ctx.fillStyle = coreGrad;
-      ctx.beginPath(); ctx.arc(coreX, 0, R * 0.33, 0, TAU); ctx.fill();
-      ctx.strokeStyle = 'rgba(255,215,150,0.55)';
-      ctx.lineWidth = Math.max(1, R * 0.024);
-      ctx.beginPath(); ctx.arc(coreX, 0, R * 0.2, t * 1.6, t * 1.6 + Math.PI * 1.15); ctx.stroke();
-      ctx.fillStyle = 'rgba(255,180,100,0.75)';
-      for (let i = 0; i < 3; i++) {
-        ctx.beginPath(); ctx.arc(R * (0.42 + i * 0.12), 0, R * 0.018, 0, TAU); ctx.fill();
+      // Кормовые радиаторы и разметка технических отсеков.
+      for (const s of [-1, 1]) {
+        ctx.fillStyle = '#0a1424';
+        ctx.strokeStyle = 'rgba(147,175,211,0.36)';
+        ctx.lineWidth = Math.max(1, R * 0.012);
+        ctx.beginPath();
+        ctx.moveTo(R * 0.57, s * R * 0.26);
+        ctx.lineTo(R * 0.83, s * R * 0.22);
+        ctx.lineTo(R * 0.89, s * R * 0.36);
+        ctx.lineTo(R * 0.67, s * R * 0.48);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = 'rgba(125,161,205,0.48)';
+        for (let i = 0; i < 4; i++) {
+          const yy = s * (R * (0.29 + i * 0.035));
+          ctx.beginPath(); ctx.moveTo(R * 0.66, yy); ctx.lineTo(R * 0.83, yy + s * R * 0.015); ctx.stroke();
+        }
       }
 
+      // Раненый корпус слегка искрит, но сохраняет прежнюю механику HP.
+      if (e.hp <= 12) {
+        ctx.strokeStyle = 'rgba(255,113,80,0.58)';
+        ctx.lineWidth = Math.max(1, R * 0.012);
+        ctx.beginPath();
+        ctx.moveTo(-R * 0.22, -R * 0.31); ctx.lineTo(-R * 0.12, -R * 0.20); ctx.lineTo(-R * 0.18, -R * 0.08);
+        ctx.moveTo(R * 0.46, R * 0.30); ctx.lineTo(R * 0.36, R * 0.19); ctx.lineTo(R * 0.43, R * 0.08);
+        ctx.stroke();
+        if (Math.random() < 0.035) {
+          particles.push({
+            x: e.x + rnd(-R * 0.42, R * 0.48), y: e.y + rnd(-R * 0.42, R * 0.42),
+            vx: rnd(-32, 18), vy: rnd(-24, 24), life: 0.28, max: 0.28,
+            color: 'rgba(255,145,92,0.9)', size: rnd(1.5, 3.2), grav: 0
+          });
+        }
+      }
+
+      // Энергощит вынесен поверх корабля и повторяет прежнее поведение.
       if (e.shield) {
-        const pulse = 0.5 + 0.5 * Math.sin(t * 3.2 + e.phase);
-        const shell = ctx.createRadialGradient(0, 0, R * 0.74, 0, 0, R * 1.13);
+        const shell = ctx.createRadialGradient(0, 0, R * 0.76, 0, 0, R * 1.13);
         shell.addColorStop(0, 'rgba(80,190,255,0)');
-        shell.addColorStop(0.72, 'rgba(80,190,255,0.05)');
-        shell.addColorStop(0.92, 'rgba(120,228,255,' + (0.24 + 0.08 * pulse).toFixed(3) + ')');
+        shell.addColorStop(0.72, 'rgba(80,190,255,0.045)');
+        shell.addColorStop(0.92, 'rgba(120,228,255,' + (0.22 + 0.10 * pulse).toFixed(3) + ')');
         shell.addColorStop(1, 'rgba(150,240,255,0)');
         ctx.fillStyle = shell;
         ctx.beginPath(); ctx.arc(0, 0, R * 1.13, 0, TAU); ctx.fill();
 
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
-        ctx.strokeStyle = 'rgba(150,236,255,' + (0.62 + 0.16 * pulse).toFixed(3) + ')';
-        ctx.lineWidth = Math.max(1.5, R * 0.024);
+        ctx.strokeStyle = 'rgba(150,236,255,' + (0.58 + 0.18 * pulse).toFixed(3) + ')';
+        ctx.lineWidth = Math.max(1.5, R * 0.022);
         ctx.beginPath(); ctx.arc(0, 0, R * 1.08, 0, TAU); ctx.stroke();
-        ctx.strokeStyle = 'rgba(230,252,255,0.7)';
-        ctx.lineWidth = Math.max(1, R * 0.018);
-        const sa = t * 0.9;
-        ctx.beginPath(); ctx.arc(0, 0, R * 1.08, sa, sa + 0.62); ctx.stroke();
-        ctx.beginPath(); ctx.arc(0, 0, R * 1.08, sa + Math.PI, sa + Math.PI + 0.62); ctx.stroke();
+        ctx.strokeStyle = 'rgba(230,252,255,0.72)';
+        ctx.lineWidth = Math.max(1, R * 0.014);
+        const sa = t * 0.85;
+        ctx.beginPath(); ctx.arc(0, 0, R * 1.08, sa, sa + 0.58); ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, R * 1.08, sa + Math.PI, sa + Math.PI + 0.58); ctx.stroke();
 
+        // Слабая шестиугольная сетка подчёркивает технологический щит.
         ctx.save();
-        ctx.beginPath(); ctx.arc(0, 0, R * 1.04, 0, TAU); ctx.clip();
-        ctx.strokeStyle = 'rgba(130,225,255,0.12)';
+        ctx.beginPath(); ctx.arc(0, 0, R * 1.045, 0, TAU); ctx.clip();
+        ctx.strokeStyle = 'rgba(130,225,255,0.105)';
         ctx.lineWidth = 1;
-        const sgStep = R * 0.3;
-        for (let sx = -R * 1.5; sx <= R * 1.5; sx += sgStep) {
-          ctx.beginPath(); ctx.moveTo(sx, -R * 1.2); ctx.lineTo(sx + sgStep * 0.6, R * 1.2); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(sx, R * 1.2); ctx.lineTo(sx + sgStep * 0.6, -R * 1.2); ctx.stroke();
+        const cell = R * 0.24;
+        for (let row = -5; row <= 5; row++) {
+          for (let col = -5; col <= 5; col++) {
+            const hx = col * cell * 1.5;
+            const hy = row * cell * 1.72 + (col % 2 ? cell * 0.86 : 0);
+            if (hx * hx + hy * hy > R * R * 1.08) continue;
+            ctx.beginPath();
+            for (let k = 0; k < 6; k++) {
+              const a = k * Math.PI / 3;
+              const px = hx + Math.cos(a) * cell * 0.48;
+              const py = hy + Math.sin(a) * cell * 0.48;
+              if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.closePath(); ctx.stroke();
+          }
         }
         ctx.restore();
         ctx.restore();
@@ -2730,10 +3460,9 @@
       if (e.hitFlash > 0) {
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
-        ctx.globalAlpha = clamp(e.hitFlash * 4, 0, 0.7);
-        ctx.fillStyle = '#ffe4b3';
-        traceHull();
-        ctx.fill();
+        ctx.globalAlpha = clamp(e.hitFlash * 3.5, 0, 0.62);
+        ctx.fillStyle = '#e9f6ff';
+        traceHull(); ctx.fill();
         ctx.restore();
       }
       ctx.restore();
@@ -3186,11 +3915,24 @@
   /* ============================================================
      spawning / combat
      ============================================================ */
-  function spawnCollectible(golden) {
-    const y = rnd(H * 0.10, H * 0.58);
+  function rollCollectibleType() {
+    // Шансы редких типов: разгон 10%, заряд 12%, сердце 5%, щит 3%.
+    const roll = Math.random();
+    if (roll < 0.10) return 'overdrive';
+    if (roll < 0.22) return 'charge';
+    if (roll < 0.27) return 'heart';
+    if (roll < 0.30) return 'aegis';
+    return 'standard';
+  }
+
+  function spawnCollectible(golden = false, x = W + 60, yOverride = null) {
+    const type = golden ? 'golden' : rollCollectibleType();
+    const y = yOverride === null ? rnd(H * 0.10, H * 0.58) : yOverride;
     collectibles.push({
-      x: W + 60, y, baseY: y,
-      r: (golden ? 30 : 22) * SC, phase: rnd(0, TAU), bob: rnd(8, 18), golden: !!golden
+      x, y, baseY: y,
+      r: (type === 'golden' ? 30 : 22) * SC,
+      phase: rnd(0, TAU), bob: rnd(8, 18),
+      type, golden: type === 'golden'
     });
   }
 
@@ -3341,7 +4083,7 @@
   }
 
   function onRescue(c) {
-    const golden = !!c.golden;
+    const type = c.type || (c.golden ? 'golden' : 'standard');
     const mult = game.combo;
     const gain = Math.round(15 * mult);
     game.score += gain;
@@ -3349,20 +4091,76 @@
     game.rescued++;
     game.combo = Math.min(9, game.combo + 1);
     game.comboTimer = 3.4;
-    game.boostEnergy = Math.min(1, Math.round((game.boostEnergy + 1 / 15) * 1000) / 1000); // 15 энергонов — полная шкала «Битвы насмерть»
-    if (golden) game.boostEnergy = 1;
-    burst(c.x, c.y, golden ? 34 : 16, golden ? '#ffec8a' : '#ffd76a', golden ? 340 : 240, golden ? 0.85 : 0.6, golden ? 4 : 3.2);
-    waves.push({ x: c.x, y: c.y, r: 10, max: golden ? 110 : 60, t: 0, life: golden ? 0.8 : 0.55, color: golden ? 'rgba(255,230,130,0.95)' : 'rgba(255,220,120,0.9)' });
-    floaters.push({ x: c.x, y: c.y - 16, text: '+' + gain, color: '#ffe27a', life: 1.1, max: 1.1, size: 22 });
-    if (golden) {
-      floaters.push({ x: c.x, y: c.y - 50, text: 'ШКАЛА ЗАПОЛНЕНА', color: '#ffe88a', life: 1.5, max: 1.5, size: 20 });
+
+    // Обычные энергоны дают 1/15 шкалы, фиолетовые — 35%, золотой заполняет её.
+    const boostGain = type === 'golden' ? 1 : (type === 'charge' ? 0.35 : 1 / 15);
+    game.boostEnergy = Math.min(1, Math.round((game.boostEnergy + boostGain) * 1000) / 1000);
+
+    let bonusText = '';
+    let bonusColor = '#ffe27a';
+    let healedByPickup = false;
+
+    if (type === 'golden') {
+      game.boostEnergy = 1;
+      bonusText = 'ШКАЛА ЗАПОЛНЕНА';
+      bonusColor = '#ffe88a';
+    } else if (type === 'overdrive') {
+      player.beamOverdriveT = Math.max(player.beamOverdriveT, 6);
+      player.beamCd = Math.min(player.beamCd, 0.42);
+      bonusText = 'УСИЛЕНИЕ ЛУЧА · 6 СЕК';
+      bonusColor = '#8ff4ff';
+    } else if (type === 'charge') {
+      bonusText = 'ЭНЕРГИЯ ТАРАНА +35%';
+      bonusColor = '#d2a8ff';
+    } else if (type === 'heart') {
+      if (game.health < game.maxHealth) {
+        game.health++;
+        healedByPickup = true;
+        updateHearts();
+        bonusText = '+1 СЕРДЦЕ';
+      } else {
+        game.boostEnergy = Math.min(1, Math.round((game.boostEnergy + 0.20) * 1000) / 1000);
+        bonusText = 'ЗАПАС ЭНЕРГИИ +20%';
+      }
+      bonusColor = '#ff91a8';
+    } else if (type === 'aegis') {
+      player.invuln = Math.max(player.invuln, 2.5);
+      bonusText = 'ЭНЕРГОЩИТ · 2,5 СЕК';
+      bonusColor = '#d9f8ff';
+    }
+
+    const isGolden = type === 'golden';
+    const colorByType = {
+      standard: '#ffe27a', overdrive: '#8ff4ff', charge: '#d2a8ff',
+      heart: '#ff91a8', aegis: '#d9f8ff', golden: '#ffe88a'
+    };
+    const burstColor = colorByType[type] || colorByType.standard;
+    burst(c.x, c.y, isGolden ? 34 : 18, burstColor, isGolden ? 340 : 260, isGolden ? 0.85 : 0.65, isGolden ? 4 : 3.3);
+    waves.push({
+      x: c.x, y: c.y, r: 10, max: isGolden ? 110 : (type === 'aegis' ? 78 : 66),
+      t: 0, life: isGolden ? 0.8 : 0.58,
+      color: type === 'standard' ? 'rgba(255,220,120,0.9)' : burstColor
+    });
+    floaters.push({ x: c.x, y: c.y - 16, text: '+' + gain, color: burstColor, life: 1.1, max: 1.1, size: 22 });
+    if (bonusText) {
+      floaters.push({ x: c.x, y: c.y - 48, text: bonusText, color: bonusColor, life: 1.55, max: 1.55, size: 17 });
+    }
+
+    if (type === 'golden') {
       sfxGolden();
       game.shake = Math.max(game.shake, 5);
     } else {
       sfxRescue();
-      game.shake = Math.max(game.shake, 2.5);
+      game.shake = Math.max(game.shake, type === 'standard' ? 2.5 : 3.5);
+      if (type === 'overdrive') beep(1040, 0.18, 'triangle', 0.075, 1560, 0.08);
+      else if (type === 'charge') beep(520, 0.22, 'sine', 0.075, 900, 0.07);
+      else if (type === 'heart') beep(740, 0.28, 'sine', 0.08, 1120, 0.08);
+      else if (type === 'aegis') beep(880, 0.32, 'triangle', 0.075, 1320, 0.08);
     }
-    if (game.rescued % 10 === 0 && game.health < game.maxHealth) {
+
+    // Каждые десять подобранных энергонов — дополнительное сердце.
+    // Не складываем его с лечением от красного энергона в одном подборе.
+    if (game.rescued % 10 === 0 && game.health < game.maxHealth && !healedByPickup) {
       game.health++;
       floaters.push({ x: player.x, y: player.y - 40, text: '+1 ♥', color: '#ff7b8a', life: 1.4, max: 1.4, size: 24 });
       updateHearts();
@@ -3373,7 +4171,7 @@
     if (game.state !== 'playing') return;
     if (player.beamCd > 0) return;
     player.beamT = 0.2;
-    player.beamCd = 0.78;
+    player.beamCd = player.beamOverdriveT > 0 ? 0.42 : 0.78;
     player.beamShot = (player.beamShot || 0) + 1;
     game.shake = Math.max(game.shake, 2);
     sfxBeam();
@@ -3489,6 +4287,229 @@
     if (p.invuln > 0) p.invuln = Math.max(0, p.invuln - dt);
     if (p.beamT > 0) p.beamT = Math.max(0, p.beamT - dt);
     if (p.beamCd > 0) p.beamCd = Math.max(0, p.beamCd - dt);
+    if (p.beamOverdriveT > 0) p.beamOverdriveT = Math.max(0, p.beamOverdriveT - dt);
+  }
+
+  /* ============================================================
+     метеоритный скопление: фазы, проходимые ворота, глыбы
+     ============================================================ */
+  const SHOWER_LANES = [0.22, 0.48, 0.73];
+
+  function meteorFieldBounds() {
+    return { top: 56, bottom: Math.max(140, H * 0.80) };
+  }
+
+  function makeMeteorRock(x, y, r, seed) {
+    const rndDet = mulberry32(seed);
+    const n = 9 + Math.floor(rndDet() * 4);
+    const outline = [];
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * TAU;
+      const rr = r * (0.76 + rndDet() * 0.36);
+      outline.push({ x: Math.cos(a) * rr, y: Math.sin(a) * rr });
+    }
+    const craters = [];
+    const cn = 2 + Math.floor(rndDet() * 3);
+    for (let i = 0; i < cn; i++) {
+      const a = rndDet() * TAU, d = r * rndDet() * 0.48;
+      craters.push({ x: Math.cos(a) * d, y: Math.sin(a) * d, r: r * (0.11 + rndDet() * 0.14) });
+    }
+    return {
+      x, y, r,
+      vx: -rnd(65, 145) * SC,
+      vy: rnd(-22, 22) * SC,
+      rot: rndDet() * TAU,
+      spin: (rndDet() < 0.5 ? -1 : 1) * rnd(0.35, 1.15),
+      outline, craters,
+      glow: rnd(0.55, 1),
+      dustT: 0
+    };
+  }
+
+  function showerSafeY() {
+    const b = meteorFieldBounds();
+    const y0 = SHOWER_LANES[clamp(game.showerLane, 0, SHOWER_LANES.length - 1)];
+    const base = b.top + (b.bottom - b.top) * y0;
+    const drift = Math.sin(game.time * 0.85) * 34 * SC;
+    return clamp(base + drift, b.top + player.r + 24 * SC, b.bottom - player.r - 24 * SC);
+  }
+
+  function spawnMeteorRock(speed, safeY) {
+    const b = meteorFieldBounds();
+    const field = b.bottom - b.top;
+    const maxR = clamp(56 * SC, 40, Math.min(72, field * 0.17));
+    const minR = clamp(24 * SC, 18, maxR);
+    const margin = 14 * SC;
+    let r = rnd(minR, maxR);
+    // Свободный коридор для светоча: глыбы не перекрывают его по всей высоте.
+    const gap = r * 0.84 + player.r + margin;
+    const roomTop = (safeY - gap) - b.top;
+    const roomBottom = b.bottom - (safeY + gap);
+    const side = roomTop > roomBottom ? -1 : 1;
+    const lo = side < 0 ? b.top : safeY + gap;
+    const hi = side < 0 ? safeY - gap : b.bottom;
+    if (hi - lo < minR * 1.2) {
+      // если коридор сместился близко к границе, используем противоположную сторону
+      const altLo = side < 0 ? safeY + gap : b.top;
+      const altHi = side < 0 ? b.bottom : safeY - gap;
+      if (altHi - altLo < minR * 1.2) return;
+      r = Math.min(r, (altHi - altLo) * 0.48);
+      if (r < minR) return;
+      meteorRocks.push(makeMeteorRock(W + r + rnd(25, 110), rnd(altLo + r, altHi - r), r, Math.floor(Math.random() * 1e9)));
+      return;
+    }
+    r = Math.min(r, (hi - lo) * 0.48);
+    if (r < minR) return;
+    meteorRocks.push(makeMeteorRock(W + r + rnd(25, 110), rnd(lo + r, hi - r), r, Math.floor(Math.random() * 1e9)));
+  }
+
+  function startMeteorShower() {
+    if (boss.active || game.showerPhase !== 'idle' || game.state !== 'playing') return false;
+    game.showerPhase = 'active';
+    game.showerStreamT = 15;
+    game.showerSpawnT = 0;
+    game.showerCount = 0;
+    game.showerLane = -1;
+    return true;
+  }
+
+  function updateMeteorShower(dt, speed) {
+    if (game.showerPhase === 'idle') return;
+
+    if (game.showerPhase === 'active') {
+      game.showerStreamT -= dt;
+      game.showerSpawnT -= dt;
+      if (game.showerSpawnT <= 0) {
+        // Чередуем безопасные ворота, чтобы поток оставался проходимым и менялся.
+        let next = Math.floor(Math.random() * SHOWER_LANES.length);
+        if (next === game.showerLane) next = (next + 1 + Math.floor(Math.random() * (SHOWER_LANES.length - 1))) % SHOWER_LANES.length;
+        game.showerLane = next;
+        const safeY = showerSafeY();
+        const burstCount = game.showerCount < 3 ? 2 : (Math.random() < 0.65 ? 3 : 2);
+        for (let i = 0; i < burstCount; i++) spawnMeteorRock(speed, safeY);
+        game.showerCount += burstCount;
+        game.showerSpawnT = rnd(0.32, 0.55);
+      }
+      if (game.showerStreamT <= 0) {
+        game.showerPhase = 'drain';
+      }
+    }
+
+    for (let i = meteorRocks.length - 1; i >= 0; i--) {
+      const rock = meteorRocks[i];
+      rock.x -= (speed + Math.abs(rock.vx)) * dt;
+      rock.y += rock.vy * dt;
+      rock.rot += rock.spin * dt;
+      const b = meteorFieldBounds();
+      if (rock.y < b.top - 40 || rock.y > b.bottom + 40) rock.vy *= -1;
+      rock.dustT -= dt;
+      if (rock.dustT <= 0) {
+        rock.dustT = rnd(0.07, 0.16);
+        if (particles.length < 520) {
+          particles.push({
+            x: rock.x + rock.r * 0.75, y: rock.y + rnd(-rock.r * 0.4, rock.r * 0.4),
+            vx: rnd(20, 90), vy: rnd(-25, 25),
+            life: rnd(0.25, 0.55), max: 0.55,
+            color: 'rgba(190,150,120,0.5)', size: rnd(1.5, 3.5), grav: 0
+          });
+        }
+      }
+      if (rock.x < -rock.r - 120) { meteorRocks.splice(i, 1); continue; }
+      // Луч разрушает глыбы на своей высоте.
+      if (player.beamT > 0 && rock.x >= player.x - 10 && rock.x <= W + 60 &&
+          Math.abs(rock.y - player.y) < 30 * SC + rock.r) {
+        burst(rock.x, rock.y, 14, '#b98e70', 230, 0.55, 3.5);
+        burst(rock.x, rock.y, 6, '#ffb066', 160, 0.4, 2.5);
+        waves.push({ x: rock.x, y: rock.y, r: rock.r * 0.5, max: rock.r * 2.1, t: 0, life: 0.3, color: 'rgba(255,180,110,0.7)' });
+        sfxRockBreak();
+        game.shake = Math.max(game.shake, 3);
+        meteorRocks.splice(i, 1);
+        continue;
+      }
+
+      const rr = rock.r * 0.84 + player.r;
+      if (dist2(rock.x, rock.y, player.x, player.y) < rr * rr) {
+        if (player.boosting) {
+          burst(rock.x, rock.y, 14, '#b98e70', 230, 0.55, 3.5);
+          burst(rock.x, rock.y, 7, '#ffb066', 160, 0.4, 2.5);
+          waves.push({ x: rock.x, y: rock.y, r: rock.r * 0.5, max: rock.r * 2.1, t: 0, life: 0.3, color: 'rgba(255,180,110,0.7)' });
+          sfxRockBreak();
+          game.shake = Math.max(game.shake, 4);
+          meteorRocks.splice(i, 1);
+          continue;
+        }
+        if (player.invuln <= 0) {
+          burst(rock.x, rock.y, 16, '#b98e70', 250, 0.6, 3.5);
+          burst(rock.x, rock.y, 9, '#ff6a3d', 190, 0.45, 2.8);
+          waves.push({ x: rock.x, y: rock.y, r: rock.r * 0.5, max: rock.r * 2.1, t: 0, life: 0.32, color: 'rgba(255,150,90,0.8)' });
+          meteorRocks.splice(i, 1);
+          damage(1);
+        }
+      }
+    }
+
+    if (game.showerPhase === 'drain' && !meteorRocks.length) {
+      game.showerPhase = 'idle';
+      game.spawnEnemy = Math.max(game.spawnEnemy, 1.4);
+      if (!boss.active && game.earnedScore >= game.nextBossAt) startBoss();
+    }
+  }
+
+  function resetMeteorShower() {
+    meteorRocks.length = 0;
+    game.showerPhase = 'idle';
+    game.showerPhaseT = 0;
+    game.showerStreamT = 0;
+    game.showerSpawnT = 0;
+    game.showerLane = -1;
+    game.showerCount = 0;
+  }
+
+  function drawMeteorRocks() {
+    if (!meteorRocks.length) return;
+    ctx.save();
+    for (const rock of meteorRocks) {
+      const r = rock.r;
+      ctx.save();
+      ctx.translate(rock.x, rock.y);
+      ctx.rotate(rock.rot);
+
+      // тёплое свечение на Leading-краю глыбы
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const halo = ctx.createRadialGradient(r * 0.45, 0, 2, r * 0.45, 0, r * 1.5);
+      halo.addColorStop(0, 'rgba(255,145,70,' + (0.20 * rock.glow).toFixed(3) + ')');
+      halo.addColorStop(1, 'rgba(255,90,30,0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath(); ctx.arc(r * 0.45, 0, r * 1.5, 0, TAU); ctx.fill();
+      ctx.restore();
+
+      // неровный силуэт камня
+      ctx.beginPath();
+      ctx.moveTo(rock.outline[0].x, rock.outline[0].y);
+      for (let i = 1; i < rock.outline.length; i++) ctx.lineTo(rock.outline[i].x, rock.outline[i].y);
+      ctx.closePath();
+      const grad = ctx.createLinearGradient(r * 0.8, -r * 0.5, -r * 0.9, r * 0.6);
+      grad.addColorStop(0, '#7d6659');
+      grad.addColorStop(0.35, '#4a3b36');
+      grad.addColorStop(1, '#211b20');
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,175,110,0.52)';
+      ctx.lineWidth = Math.max(1.2, r * 0.045);
+      ctx.stroke();
+
+      // кратеры и тени
+      for (const c of rock.craters) {
+        ctx.fillStyle = 'rgba(16,12,16,0.45)';
+        ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, TAU); ctx.fill();
+        ctx.strokeStyle = 'rgba(220,180,150,0.22)';
+        ctx.lineWidth = Math.max(0.8, r * 0.022);
+        ctx.beginPath(); ctx.arc(c.x, c.y, c.r, Math.PI * 0.85, Math.PI * 1.85); ctx.stroke();
+      }
+      ctx.restore();
+    }
+    ctx.restore();
   }
 
   function updateSpawns(dt) {
@@ -3502,9 +4523,17 @@
       }
       game.spawnCollect = Math.max(0.72, 1.45 - game.elapsed * 0.006) + rnd(0, 0.45);
     }
-    if (boss.active) { game.spawnEnemy = Math.max(game.spawnEnemy, 1.1); return; }
+    if (boss.active || game.showerPhase !== 'idle') {
+      game.spawnEnemy = Math.max(game.spawnEnemy, 1.1);
+      return;
+    }
     game.spawnEnemy -= dt;
     if (game.spawnEnemy <= 0) {
+      // На каждом срабатывании спавна врагов есть шанс вместо пары врагов запустить метеоритный поток.
+      if (game.elapsed >= 30 && Math.random() < 0.03 && startMeteorShower()) {
+        game.spawnEnemy = Math.max(1.4, 2.5 - game.elapsed * 0.02) + rnd(0, 0.4);
+        return;
+      }
       // За одно срабатывание таймера появляется пара врагов.
       for (let i = 0; i < 2; i++) spawnEnemy();
       game.spawnEnemy = Math.max(0.8, 2.5 - game.elapsed * 0.02) + rnd(-0.15, 0.4);
@@ -3701,8 +4730,14 @@
       }
       b.x += b.vx * dt;
       b.y += b.vy * dt;
-      b.life -= dt;
-      if (b.life <= 0 || b.x < -40 || b.x > W + 40 || b.y < -40 || b.y > H + 40) {
+
+      // Обычные снаряды живут ограниченное время.
+      // Самонаводящиеся снаряды босса не исчезают по таймеру.
+      if (!b.homing) b.life -= dt;
+
+      const outsideField =
+        b.x < -40 || b.x > W + 40 || b.y < -40 || b.y > H + 40;
+      if ((!b.homing && b.life <= 0) || outsideField) {
         bullets.splice(i, 1);
         continue;
       }
@@ -3731,15 +4766,16 @@
   }
 
   function update(dt) {
-    game.time += dt;
+    // Пауза останавливает и игровое, и визуальное время.
     if (game.state === 'paused') return;
+    game.time += dt;
 
     const playing = game.state === 'playing';
     const speed = playing ? currentScrollSpeed() : 90;
     game.scroll += speed * dt;
     updateSpace(dt);
 
-    if (game.state === 'menu') {
+    if (game.state === 'menu' || game.state === 'intro') {
       player.x = W * 0.32 + Math.sin(game.time * 0.6) * 40;
       player.y = H * 0.44 + Math.sin(game.time * 1.2) * 14;
       player.tilt = Math.sin(game.time * 1.2) * 0.10;
@@ -3773,8 +4809,9 @@
     const cruiseGain = dt * (28 + speed * 0.05);
     game.score += cruiseGain;
     game.earnedScore += cruiseGain;
-    if (!boss.active && game.earnedScore >= game.nextBossAt) startBoss();
+    if (!boss.active && game.showerPhase === 'idle' && game.earnedScore >= game.nextBossAt) startBoss();
     updatePlayer(dt);
+    updateMeteorShower(dt, speed);
     updateSpawns(dt);
     updateCollectibles(dt, speed);
     updateEnemies(dt, speed);
@@ -3797,19 +4834,45 @@
   /* ============================================================
      hud
      ============================================================ */
+  // Последние отображённые значения HUD: избегаем лишних DOM-записей каждый кадр.
+  let hudScore = null;
+  let hudRescued = null;
+  let hudBoost = null;
+  let hudCombo = null;
+
   function updateHUD() {
-    elScore.textContent = Math.floor(game.score).toLocaleString('ru-RU');
-    elResc.textContent = String(game.rescued);
-    elBoostFill.style.transform = 'scaleX(' + game.boostEnergy.toFixed(3) + ')';
+    const score = Math.floor(game.score);
+    if (score !== hudScore) {
+      elScore.textContent = score.toLocaleString('ru-RU');
+      hudScore = score;
+    }
+
+    if (game.rescued !== hudRescued) {
+      elResc.textContent = String(game.rescued);
+      hudRescued = game.rescued;
+    }
+
+    // Округление до тысячной достаточно для визуальной шкалы.
+    const boost = Math.round(clamp(game.boostEnergy, 0, 1) * 1000);
+    if (boost !== hudBoost) {
+      elBoostFill.style.transform = 'scaleX(' + (boost / 1000) + ')';
+      hudBoost = boost;
+    }
+
     const jammed = player.jamLockT > 0;
     elBoostWrap.classList.toggle('jammed', jammed);
     const boostText = jammed ? 'ГЛУШЕНИЕ' : 'БИТВА НАСМЕРТЬ';
     if (elBoostLabel.textContent !== boostText) elBoostLabel.textContent = boostText;
-    if (game.combo > 1) {
-      elCombo.textContent = '×' + game.combo;
-      elCombo.classList.add('show');
-    } else {
-      elCombo.classList.remove('show');
+
+    const combo = game.combo > 1 ? game.combo : 1;
+    if (combo !== hudCombo) {
+      if (combo > 1) {
+        elCombo.textContent = '×' + combo;
+        elCombo.classList.add('show');
+      } else {
+        elCombo.classList.remove('show');
+      }
+      hudCombo = combo;
     }
   }
 
@@ -3835,6 +4898,7 @@
     drawMeteors();
     drawDebris();
     drawBoss();
+    drawMeteorRocks();
 
     for (const c of collectibles) drawCollectible(c);
     for (const e of enemies) drawEnemy(e);
@@ -3895,6 +4959,7 @@
     game.dyingT = 0;
     game.earnedScore = 0;
     game.nextBossAt = BOSS_SCORE;
+    resetMeteorShower();
 
     collectibles.length = 0;
     enemies.length = 0;
@@ -3912,6 +4977,7 @@
     player.invuln = 0;
     player.beamT = 0;
     player.beamCd = 0;
+    player.beamOverdriveT = 0;
     player.boostGlow = 0;
     player.boosting = false;
     player.beamShot = 0;
@@ -3927,18 +4993,58 @@
     updateHUD();
   }
 
-  function startGame() {
-    if (game.state === 'playing' || game.state === 'dying') return;
+  function scheduleIntroLaunch(delay) {
+    if (introTimer !== null) clearTimeout(introTimer);
+    introRemainingMs = Math.max(0, delay);
+    introDeadline = performance.now() + introRemainingMs;
+    introTimer = window.setTimeout(() => {
+      introTimer = null;
+      launchFlight();
+    }, introRemainingMs);
+  }
+
+  function pauseIntroLaunch() {
+    if (introTimer === null) return;
+    clearTimeout(introTimer);
+    introTimer = null;
+    introRemainingMs = Math.max(0, introDeadline - performance.now());
+  }
+
+  function launchFlight() {
+    if (game.state !== 'intro') return;
+    if (introTimer !== null) clearTimeout(introTimer);
+    introTimer = null;
+    introRemainingMs = INTRO_DURATION_MS;
+    hide(introScreen);
+    game.state = 'playing';
+    last = performance.now();
+    elHud.classList.remove('hidden');
+    if (isCoarse) touchUI.classList.add('on');
+  }
+
+  function startGame(withIntro = true) {
+    if (game.state === 'playing' || game.state === 'dying' || game.state === 'intro') return;
     initAudio();
     resetGame();
-    game.state = 'playing';
     hide(startScreen);
     hide(infoScreen);
     helpPage = null;
     hide(overScreen);
     hide(pauseScreen);
-    elHud.classList.remove('hidden');
-    if (isCoarse) touchUI.classList.add('on');
+    hide(introScreen);
+    hide(elHud);
+    touchUI.classList.remove('on');
+
+    if (withIntro) {
+      game.state = 'intro';
+      show(introScreen);
+      scheduleIntroLaunch(INTRO_DURATION_MS);
+    } else {
+      game.state = 'playing';
+      last = performance.now();
+      elHud.classList.remove('hidden');
+      if (isCoarse) touchUI.classList.add('on');
+    }
   }
 
   function togglePause() {
@@ -3953,6 +5059,7 @@
   }
 
   function die() {
+    resetMeteorShower();
     game.state = 'dying';
     game.dyingT = 1.5;
     player.vx = -140;
@@ -3978,6 +5085,7 @@
     menuBest.textContent = 'РЕКОРД: ' + game.best.toLocaleString('ru-RU');
     hide(elHud);
     resetBoss();
+    resetMeteorShower();
     show(overScreen);
     touchUI.classList.remove('on');
   }
@@ -3985,6 +5093,18 @@
   /* ============================================================
      loop
      ============================================================ */
+  function trimTransientEffects() {
+    // Защита от неограниченного роста массивов при интенсивных боях.
+    const limits = [
+      [particles, 520],
+      [waves, 180],
+      [floaters, 80]
+    ];
+    for (const [items, max] of limits) {
+      if (items.length > max) items.splice(0, items.length - max);
+    }
+  }
+
   function loop(now) {
     if (!last) last = now;
     let dt = (now - last) / 1000;
@@ -3992,6 +5112,7 @@
     if (!(dt > 0)) dt = 0;
     if (dt > 0.05) dt = 0.05;
     update(dt);
+    trimTransientEffects();
     render();
     requestAnimationFrame(loop);
   }
@@ -4006,6 +5127,7 @@
         if (c === 'Escape' || c === 'Backspace') { e.preventDefault(); closeHelp(); }
         return;
       }
+      if (game.state === 'intro') return;
       if (c === 'ArrowLeft' || c === 'KeyA') { keys.left = true; e.preventDefault(); }
       else if (c === 'ArrowRight' || c === 'KeyD') { keys.right = true; e.preventDefault(); }
       else if (c === 'ArrowUp' || c === 'KeyW') { keys.up = true; e.preventDefault(); }
@@ -4033,11 +5155,14 @@
       else if (c === 'ShiftLeft' || c === 'ShiftRight') keys.boost = false;
     });
 
-    window.addEventListener('blur', () => {
+    function releaseAllInput() {
       keys.left = keys.right = keys.up = keys.down = keys.boost = false;
       touch.boost = false;
       mouse.boost = false;
-    });
+      pointer.active = false;
+    }
+
+    window.addEventListener('blur', releaseAllInput);
 
     cv.addEventListener('mousemove', (e) => {
       pointer.x = e.clientX;
@@ -4073,7 +5198,10 @@
       pointer.y = t.clientY;
       e.preventDefault();
     }, { passive: false });
-    cv.addEventListener('touchend', () => { pointer.active = false; }, { passive: true });
+    cv.addEventListener('touchend', (e) => {
+      if (!e.touches || e.touches.length === 0) pointer.active = false;
+    }, { passive: true });
+    cv.addEventListener('touchcancel', () => { pointer.active = false; }, { passive: true });
 
     const pressBeam = (e) => { e.preventDefault(); initAudio(); fireBeam(); };
     btnBeam.addEventListener('touchstart', pressBeam, { passive: false });
@@ -4090,18 +5218,25 @@
       if (e.button === 2) mouse.boost = false;
     });
 
-    btnStart.addEventListener('click', () => { btnStart.blur(); startGame(); });
+    btnStart.addEventListener('click', () => { btnStart.blur(); startGame(true); });
     btnControls.addEventListener('click', () => { btnControls.blur(); openHelp('controls'); });
     btnHowto.addEventListener('click', () => { btnHowto.blur(); openHelp('howto'); });
     btnInfoBack.addEventListener('click', () => { btnInfoBack.blur(); closeHelp(); });
-    btnRestart.addEventListener('click', () => { btnRestart.blur(); startGame(); });
+    btnRestart.addEventListener('click', () => { btnRestart.blur(); startGame(false); });
     btnResume.addEventListener('click', () => { btnResume.blur(); togglePause(); });
     btnMute.addEventListener('click', () => { btnMute.blur(); toggleMute(); });
     btnPause.addEventListener('click', () => { btnPause.blur(); if (game.state === 'playing') togglePause(); });
 
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) mouse.boost = false;
-      if (document.hidden && game.state === 'playing') togglePause();
+      if (document.hidden) {
+        releaseAllInput();
+        if (game.state === 'playing') togglePause();
+        else if (game.state === 'intro') pauseIntroLaunch();
+        return;
+      }
+      if (game.state === 'intro' && introTimer === null) {
+        scheduleIntroLaunch(introRemainingMs);
+      }
     });
 
     window.addEventListener('resize', resize);
@@ -4112,8 +5247,11 @@
      ============================================================ */
   function init() {
     try {
-      game.best = parseInt(localStorage.getItem('superman_ny_best') || '0', 10) || 0;
-    } catch (e) { game.best = 0; }
+      const storedBest = Number.parseInt(localStorage.getItem('superman_ny_best') || '0', 10);
+      game.best = Number.isFinite(storedBest) && storedBest > 0 ? storedBest : 0;
+    } catch (e) {
+      game.best = 0;
+    }
 
     menuBest.textContent = 'РЕКОРД: ' + game.best.toLocaleString('ru-RU');
     resize();
